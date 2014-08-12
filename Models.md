@@ -3,11 +3,11 @@
 The purpose of running an experiment is to record data:
 * what treatments are in your experiment, what games were played in those treatments,
 * what the results were,
-* what actions the participants took, etc.
+* what actions the players took, etc.
 
-pTree stores your data in standard database tables (SQL), which you can later export to CSV for analysis in Stata, R, Matlab, Excel, etc.
+oTree stores your data in standard database tables (SQL), which you can later export to CSV for analysis in Stata, R, Matlab, Excel, etc.
 
-For example, let's say you are programming an ultimatum game, where in each two-person match, one participant makes a monetary offer (say, 0-100 cents), and another participant either rejects or accepts the offer. When you analyze your data, you will want your "Match" table to look something like this:
+For example, let's say you are programming an ultimatum game, where in each two-person match, one player makes a monetary offer (say, 0-100 cents), and another player either rejects or accepts the offer. When you analyze your data, you will want your "Match" table to look something like this:
 
     +----------+----------------+----------------+ 
     | Match ID | Amount offered | Offer accepted |
@@ -27,36 +27,36 @@ In order to end up with this table schema, you need to define a Django model, wh
 
 Here is what the model might look like for the above "Match" table::
 
-    class Match(ptree.models.BaseMatch):
+    class Match(otree.models.BaseMatch):
         ...
         amount_offered = models.PositiveIntegerField(null=True)
         offer_accepted = models.NullBooleanField(null=True)
     
 This class will be placed in your app's `models.py` file.
 
-Every pTree app needs the following 4 models:
+Every oTree app needs the following 4 models:
 
-* Participant
+* Player
 * Match
 * Treatment
 * Subsession
 
 They are related to each other as follows:
 
-A participant is part of a match, which is part of a treatment, which is part of a subsession.
+A player is part of a match, which is part of a treatment, which is part of a subsession.
 
 ## How to define a model
 
-pTree models are Django models. To be able to define a model, you need to read the Django documentation on models and understand:
+oTree models are Django models. To be able to define a model, you need to read the Django documentation on models and understand:
 
 * Different types of model fields. The [full list is here](https://docs.djangoproject.com/en/dev/ref/models/fields/#model-field-types). You don't have to know all field types. Just make sure you at least know ``IntegerField``, ``PositiveIntegerField``, ``CharField``, ``BooleanField``, ``NullBooleanField``, and ``DecimalField``.
 * Field options [are here] (https://docs.djangoproject.com/en/dev/topics/db/models/#field-options).
 * Verbose field names [explained here] (https://docs.djangoproject.com/en/dev/topics/db/models/#verbose-field-names).
 * Model methods [explained here] (https://docs.djangoproject.com/en/dev/topics/db/models/#model-methods).
 
-## pTree models reference
+## oTree models reference
 
-In your ``models.py`` file, you will find pre-generated model classes (Participant, Match, Treatment, and Subsession) that inherit from pTree's built-in models (BaseParticipant, BaseMatch, BaseTreatment, and BaseSubsession).
+In your ``models.py`` file, you will find pre-generated model classes (Player, Match, Treatment, and Subsession) that inherit from oTree's built-in models (BasePlayer, BaseMatch, BaseTreatment, and BaseSubsession).
 
 The base models already define many fields and methods that will come in handy for you;
 they are documented below.
@@ -68,40 +68,40 @@ What you need to do in your models is:
 * Define any new methods you want on your models.
 
 ### Technical details
-Each model has pointers to the parent models. A participant object has attributes called `match`, `treatment`, and `subsession`; a match object has a `treatment` and `subsession`; and a treatment object has a `subsession`.
+Each model has pointers to the parent models. A player object has attributes called `match`, `treatment`, and `subsession`; a match object has a `treatment` and `subsession`; and a treatment object has a `subsession`.
 
-Each model also has pointers to its child models. A `subsession` has methods called `treatments()`, `matches()`, and `participants()`. For example, calling `.participants()` on a subsession will return a list of participant contained in that subsession. Likewise, a treatment has `matches()` and `participants()` methods and a match has a `participants()` method.
+Each model also has pointers to its child models. A `subsession` has methods called `treatments()`, `matches()`, and `players()`. For example, calling `.players()` on a subsession will return a list of player contained in that subsession. Likewise, a treatment has `matches()` and `players()` methods and a match has a `players()` method.
 
 Each model field you define can also have a `doc=` argument. Any string you add here will be included in the autogenerated documentation file, which can be downloaded through the data export page in the admin.
 
-### Participant
+### Player
 
-A participant represents a person who participates in the subsession. The participant object will store the results of that participant's actions.
+A player represents a person who participates in the subsession. The player object will store the results of that player's actions.
 
 #### Implementation
 
-The `payoff` field stores the monetary payoff the participant gets paid for the current subsession (in cents, meaning `self.payoff = 120` sets the payoff to $1.20 (or, depending on your currency code, €1.20, etc., ). You should set the payoff at some point in the subsession, usually on the last view when the participant has fully completed their task. A good practice is to have a method on the participant called `set_bonus()` and call this method in the appropriate view.
+The `payoff` field stores the monetary payoff the player gets paid for the current subsession (in cents, meaning `self.payoff = 120` sets the payoff to $1.20 (or, depending on your currency code, €1.20, etc., ). You should set the payoff at some point in the subsession, usually on the last view when the player has fully completed their task. A good practice is to have a method on the player called `set_bonus()` and call this method in the appropriate view.
 
-The field `index_among_participants_in_match` is an index starting from 1. This is useful in multiplayer games where participants have different roles, so that you can determine if the participant is player 1, player 2, or so on.
+The field `index_among_players_in_match` is an index starting from 1. This is useful in multiplayer games where players have different roles, so that you can determine if the player is player 1, player 2, or so on.
 
-The methods `other_participants_in_match()` and `other_participants_in_subsession()` returns a list of the other participants in the match and subsession, respectively.
+The methods `other_players_in_match()` and `other_players_in_subsession()` returns a list of the other players in the match and subsession, respectively.
 
 ### Match
 
-Matches represent multiplayer games, where there is some interaction between participants. Example of a match: "an ultimatum game between participants Alice and Bob, where Alice gave offered to give $0.50".
+Matches represent multiplayer games, where there is some interaction between players. Example of a match: "an ultimatum game between players Alice and Bob, where Alice gave offered to give $0.50".
 
 On your match model you can define fields to store the results of a particular match (e.g. what the score was).
 
-Matches have a method called `get_participant_by_index`. The argument to this method is an integer; this function retrieves the participant in the match whose `index_among_participants_in_match` is that integer. So to get participant 1 in a match, you would do `p1 = self.match.get_participant_by_index()`.
+Matches have a method called `get_player_by_index`. The argument to this method is an integer; this function retrieves the player in the match whose `index_among_players_in_match` is that integer. So to get player 1 in a match, you would do `p1 = self.match.get_player_by_index()`.
 
-There is also a similar method `get_participant_by_role`. The argument to this method is a string that looks up the participant by their role value. (If you use this method, you must define the `role` method on the participant model, which should return a string that depends on `index_among_participants_in_match`.)
+There is also a similar method `get_player_by_role`. The argument to this method is a string that looks up the player by their role value. (If you use this method, you must define the `role` method on the player model, which should return a string that depends on `index_among_players_in_match`.)
 
 ### Treatment
 
-Researchers often want to randomize their participants into treatment groups. 
-For example, a researcher may be interested to run a public goods game where half the participants play have a maximum contribution of $1.00, and the other half have a maximum contribution of $2.00, to see how increased stakes affect behavior.
+Researchers often want to randomize their players into treatment groups.
+For example, a researcher may be interested to run a public goods game where half the players play have a maximum contribution of $1.00, and the other half have a maximum contribution of $2.00, to see how increased stakes affect behavior.
 
-In pTree, this can be implemented by having multiple treatments in the same subsession. Participants are randomly assigned to treatments, and each treatment is played simultaneously.
+In oTree, this can be implemented by having multiple treatments in the same subsession. Players are randomly assigned to treatments, and each treatment is played simultaneously.
 
 On your treatment model, add any fields that may differ between treatment groups. In the example of the public goods game, there would be the following field:
 
@@ -124,8 +124,8 @@ If your subsession only has 1 treatment group, your `treatments()` function shou
 
 ### Subsession
 
-Your subsession model can define any fields that are common to all participants in the subsession.
+Your subsession model can define any fields that are common to all players in the subsession.
 
-`participants_per_match` should be set to the number of participants in a match of this game type. For example, in a 2-player game like an ultimatum game or prisoner's dilemma, you would set this to 2. If your app does not involve interaction between participants, e.g. it is a survey or questionnaire, just set it to 1.
+`players_per_match` should be set to the number of players in a match of this game type. For example, in a 2-player game like an ultimatum game or prisoner's dilemma, you would set this to 2. If your app does not involve interaction between players, e.g. it is a survey or questionnaire, just set it to 1.
 
-`name_in_url` is an attribute that defines the name this app has in the URLs, which participants may see.
+`name_in_url` is an attribute that defines the name this app has in the URLs, which players may see.

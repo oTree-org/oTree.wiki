@@ -1,15 +1,15 @@
-Most of your app's Views will display a form to the participant.
+Most of your app's Views will display a form to the player.
 
 Your forms are defined in ``forms.py`` in your app. [[Views]] explains how to include these forms in your pages.
 
 Each Form class must contain inside it a `Meta` class:
 
     class Meta:
-        model = models.Participant
+        model = models.Player
         fields = ['amount_offered',
                   'comment']
   
-* `model` refers to the model that this form modifies. It will most commonly be `models.Participant` or `models.Match`.
+* `model` refers to the model that this form modifies. It will most commonly be `models.Player` or `models.Match`.
 * `fields` is a list of the field names from the model specified in `model` to include in the form.
 
 Your forms can also define the following methods:
@@ -25,7 +25,7 @@ Example
 
 #### def choices(self)
 
-Lets you specify choices for a dropdown field. Return a dictionary in the same format as `initial_values`. You can also set choices for a field in `models.py` using the `choices` argument, specifying choices here allows you to make the choices dynamic, i.e. they can depend on the current participant/match/treatment/etc.
+Lets you specify choices for a dropdown field. Return a dictionary in the same format as `initial_values`. You can also set choices for a field in `models.py` using the `choices` argument, specifying choices here allows you to make the choices dynamic, i.e. they can depend on the current player/match/treatment/etc.
 
 #### def labels(self)
 
@@ -53,7 +53,7 @@ Return a list that specifies the order in which the fields are displayed. You ca
 
 #### {field_name}_error_message(self, value)
 
-pTree automatically validates all input submitted by the user. For example, if you have a form containing a `PositiveIntegerField`, pTree will not let the user submit values that are not positive integers, like `-1`, `1.5`, or `hello`.
+oTree automatically validates all input submitted by the user. For example, if you have a form containing a `PositiveIntegerField`, oTree will not let the user submit values that are not positive integers, like `-1`, `1.5`, or `hello`.
 
 Additionally, You can define a method called `[your field name]_error_message` that does additional validation of any form field.
 
@@ -65,7 +65,7 @@ For example, let's say your form has a field called `amount_returned`, which can
     
 #### def __init__(self, *args, **kwargs)
 
-The list `fields` (within the Meta class, see top of page) defines the field names that are included in the form. This list is static. However, if you want to dynamically customize this list, e.g. remove a choice depending on previous participant or experimenter input, you can do so using the `__init__` method.
+The list `fields` (within the Meta class, see top of page) defines the field names that are included in the form. This list is static. However, if you want to dynamically customize this list, e.g. remove a choice depending on previous player or experimenter input, you can do so using the `__init__` method.
 
 For example:
 

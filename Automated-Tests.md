@@ -1,12 +1,12 @@
-Automated tests are an essential part of building a pTree app. You can easily program a bot that simulates multiple participants simultaneously playing your app.
+Automated tests are an essential part of building a oTree app. You can easily program a bot that simulates multiple players simultaneously playing your app.
 
 Tests with dozens of bots complete with in seconds, and afterward automated tests can be run to verify correctness of the app (e.g. to ensure that payoffs are being calculated correctly).
 
-This automated test system is a major advantage for pTree. It saves the programmer the time and frustration of having to re-test the application every time something is changed.
+This automated test system is a major advantage for oTree. It saves the programmer the time and frustration of having to re-test the application every time something is changed.
 
 ### tests.py
 
-Tests are contained in your app's `tests.py`. Fill out the `play()` method of your `ParticipantBot` (and `ExperimenterBot` if you have experimenter pages. It should simulate each page submission. For example:
+Tests are contained in your app's `tests.py`. Fill out the `play()` method of your `PlayerBot` (and `ExperimenterBot` if you have experimenter pages. It should simulate each page submission. For example:
 
     self.submit(views.Start)
     self.submit(views.Offer, {'offer_amount': 50})
@@ -24,7 +24,7 @@ Rather than programming many separate bots, you program one bot that can play an
 
 If player 1 in a match sees different pages from player 2, you can define separate methods `play_p1()` and `play_p2()` and branch like this:
 
-        if self.participant.index_among_participants_in_match == 0:
+        if self.player.index_among_players_in_match == 0:
             self.play_p1()
         else:
             self.play_p2()
@@ -35,11 +35,11 @@ To get the maximal benefit, your bot should thoroughly test all parts of your co
 
     `self.submit_with_invalid_input(views.EnterNumber, {'my_number': 11})`
 
-* You can put assert statements in your code to check that the correct values are being stored in the database. For example, if a participant's bonus is defined to be 100 minus their offer, you can check your program is calculating it correctly as follows:
+* You can put assert statements in your code to check that the correct values are being stored in the database. For example, if a player's bonus is defined to be 100 minus their offer, you can check your program is calculating it correctly as follows:
 
     `self.submit(views.Offer, {'offer': 30})`
 
-    `assert self.participant.bonus == 70`
+    `assert self.player.bonus == 70`
 
 * You can use random amounts to test that your program can handle any type of random input:
 
@@ -58,4 +58,4 @@ To test, run the following command from your project's root directory:
 
 Note that rather than entering the name of the app, you enter the name of your session, as specified by the argument you pass to `session.py`'s `create` function. You can also omit this argument to test the default session: `python manage.py test`.
 
-This command will test the session, with the number of participants specified in `session.py`. For example, if `session.py` has `num_participants` set to 30, that means when you run the tests, 30 bots will be instantiated and will play concurrently.
+This command will test the session, with the number of participants specified in `session.py`. For example, if `session.py` has `num_players` set to 30, that means when you run the tests, 30 bots will be instantiated and will play concurrently.

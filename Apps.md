@@ -1,4 +1,4 @@
-This page describes how to write a pTree app.
+This page describes how to write a oTree app.
 
 ## Creating the app
 
@@ -12,13 +12,13 @@ you can choose the name `publicgoods`.
 At your command line, go inside your project directory (the directory containing `manage.py`),
 and run this command, where `your_app_name` is the name you have chosen for your app:
 
-    ptree startapp your_app_name
+    otree startapp your_app_name
 
 Note: nn Windows, you may have to do:
 
-    python ..\venv\Scripts\ptree startapp your_app_name
+    python ..\venv\Scripts\otree startapp your_app_name
     
-This will create a new app based on a pTree template, with most of the structure already set up for you.
+This will create a new app based on a oTree template, with most of the structure already set up for you.
 
 Think of this as a skeleton to which you can add as much as you want.
 You can add your own classes, functions, methods, and attributes,
@@ -28,12 +28,12 @@ or import any 3rd-party modules.
 
 
 Launch PyCharm, and select "Open Directory".
-Navigate to the outer `_ptree_experiments` directory (not the subfolder that has the same name) and click OK.
+Navigate to the outer `_otree_experiments` directory (not the subfolder that has the same name) and click OK.
 When the project opens, on the left-hand site you should see a directory tree that expands to the following::
 
-    ptree_experiments/
+    otree_experiments/
         manage.py
-        ptree_experiments/
+        otree_experiments/
             __init__.py
             settings.py
             urls.py
@@ -51,10 +51,10 @@ When the project opens, on the left-hand site you should see a directory tree th
 
 ## Install your new app
           
-Go to ``_ptree_experiments/settings.py`` and append your app's name (as a string) to ``INSTALLED_PTREE_APPS``, like this::
+Go to ``_otree_experiments/settings.py`` and append your app's name (as a string) to ``INSTALLED_OTREE_APPS``, like this::
     
-    INSTALLED_PTREE_APPS = [
+    INSTALLED_OTREE_APPS = [
         'myappname',
     ]
 
-Then go to `_ptree_experiments/session.py` and append your app's name (as a string) to `subsession_names`.
+Then go to `_otree_experiments/session.py` and append your app's name (as a string) to `subsession_names`.

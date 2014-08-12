@@ -22,7 +22,7 @@ Here is how to open your command prompt.
 
 ## Python
 
-You will write your pTree apps in [Python](http://www.python.org/).
+You will write your oTree apps in [Python](http://www.python.org/).
 
 Python is an easy-to-learn yet powerful and versatile programming language.
 It is very popular and has a great ecosystem of tutorials, libraries, and tools.
@@ -69,7 +69,7 @@ Install [PyCharm](http://www.jetbrains.com/pycharm/).
 
 The free 30-day trial of the Professional Edition is recommended, 
 since it has features that make Django development much easier,
-and thus ease the learning curve of pTree.
+and thus ease the learning curve of oTree.
 
 After 30 days, you can either get a free Classroom License
 (as explained [here](http://www.jetbrains.com/pycharm/buy/index.jsp),
@@ -81,7 +81,7 @@ but this documentation gives instructions assuming you are using PyCharm.
 	
 ### Learning
 
-You should have intermediate knowledge of Python to use pTree.
+You should have intermediate knowledge of Python to use oTree.
 
 If you have programmed before in another programming language like Java, C#, C++, or Ruby,
 Python will be very easy for you to pick up. Experience with scientific computing languages like R, Matlab, or Stata can also help,
@@ -102,4 +102,4 @@ If you need to learn Python, there are many good tutorials on the web you can ch
 * The [Codecademy](http://www.codecademy.com/tracks/python) interactive tutorial that runs in your browser.
 * [Learn Python the Hard Way](http://learnpythonthehardway.org/book/) (You can skip Exercises 11-17.)
 
-Though you don't necessarily need to complete the entire tutorials. You might want to try diving into pTree and seeing what concepts you understand and don't understand, and then educating yourself on those.
+Though you don't necessarily need to complete the entire tutorials. You might want to try diving into oTree and seeing what concepts you understand and don't understand, and then educating yourself on those.

@@ -1,22 +1,22 @@
-Each page that your participants see is defined by a `Page` class in `views.py`. (You can think of "views" as a synonym for "pages".)
+Each page that your players see is defined by a `Page` class in `views.py`. (You can think of "views" as a synonym for "pages".)
 
-For example, if your experiment involves showing the participant a sequence of 5 pages, your `views.py` should contain 5 page classes.
+For example, if your experiment involves showing the player a sequence of 5 pages, your `views.py` should contain 5 page classes.
 
-At the bottom of your `views.py`, you must have a `pages()` function that specifies the order in which participants are routed through your pages. For example:
+At the bottom of your `views.py`, you must have a `pages()` function that specifies the order in which players are routed through your pages. For example:
 
     def pages():
         return [Start, Offer, Accept, Results]
 
-This function should list all pages that anybody will see. You can filter individual pages from being seen by specific participants by using the `show_skip_wait` method.
+This function should list all pages that anybody will see. You can filter individual pages from being seen by specific players by using the `show_skip_wait` method.
 
-The participant must submit a valid form before they get routed to the next page. If the form they submit is invalid (e.g. missing or incorrect values), it will be re-displayed to them along with the list of errors they need to correct.
+The player must submit a valid form before they get routed to the next page. If the form they submit is invalid (e.g. missing or incorrect values), it will be re-displayed to them along with the list of errors they need to correct.
 
 Here is what the code of a page should define (along with what attribute/method defines it):
 
 ## Page
 
-### participant, match, treatment, subsession
-These attributes are provided automatically. For example, inside a method definition, you can access the current participant with `self.participant`, just as you can in `models.py` or `forms.py`.
+### player, match, treatment, subsession
+These attributes are provided automatically. For example, inside a method definition, you can access the current player with `self.player`, just as you can in `models.py` or `forms.py`.
 
 ### template_name
 
@@ -48,10 +48,10 @@ Example:
         return {'max_amount_offered': currency(self.treatment.max_amount_offered),
                 'reject_payoff': currency(self.treatment.payoff_if_rejected)}
 
-Note that this method will be re-executed each time the participant refreshes the page reloads the page (or submits an invalid form, which triggers a page reload). Make sure this doesn't cause undesired behavior. For example, if your code generates a payoff for the participant based on a random number generator, the participant could exploit this by refreshing the page until they get the payoff they want. To prevent issues like this, you can check if this variable has already been set, like this:
+Note that this method will be re-executed each time the player refreshes the page reloads the page (or submits an invalid form, which triggers a page reload). Make sure this doesn't cause undesired behavior. For example, if your code generates a payoff for the player based on a random number generator, the player could exploit this by refreshing the page until they get the payoff they want. To prevent issues like this, you can check if this variable has already been set, like this:
 
-    if self.participant.payoff is None:
-        self.participant.payoff = randint(0,100)
+    if self.player.payoff is None:
+        self.player.payoff = randint(0,100)
 
 ### def participate_condition(self)
 
@@ -60,11 +60,11 @@ Should return True if the page should be shown, and False if the page should be 
 For example, if you only want a page to be shown to P2 in each match:
 
     def participate_condition(self):
-        return self.participant.index_among_participants_in_match == 2
+        return self.player.index_among_players_in_match == 2
     
 ### def after_valid_form_submission(self)
 
-After the participant submits the form, pTree makes sure that it has all the required values (and re-displays to the participant with errors otherwise).
+After the player submits the form, oTree makes sure that it has all the required values (and re-displays to the player with errors otherwise).
 
 Here you can put anything additional that should happen after the form validates. If you don't need anything to be done, it's OK to leave this method blank, or to leave it out entirely.
 
@@ -76,7 +76,7 @@ Instead of repeating the same values in each `variables_for_template`, you can d
 <!---
 ### time_limit_in_seconds()
 
-Your page can have a time limit, in which case the participant will see a countdown timer on the page.
+Your page can have a time limit, in which case the player will see a countdown timer on the page.
 This method lets you define what that time limit is.
 If the user exceeds the time limit, they can still submit the form, but once they submit,
 the `time_limit_was_exceeded` attribute will be set to `True`, which you can use to do anything you want.
@@ -84,13 +84,13 @@ the `time_limit_was_exceeded` attribute will be set to `True`, which you can use
 
 ## Wait pages
 
-If you have a wait page in your sequence of pages, then pTree waits until all participants have arrived at that point in the sequence, and then all participants are allowed to proceed. `MatchWaitPage` waits for all participants in the match group, whereas `SubsessionWaitPage` waits for all participants in the subsession.
+If you have a wait page in your sequence of pages, then oTree waits until all players have arrived at that point in the sequence, and then all players are allowed to proceed. `MatchWaitPage` waits for all players in the match group, whereas `SubsessionWaitPage` waits for all players in the subsession.
 
 Wait pages can define the following methods:
 
 ### def action(self)
 
-A wait page can also define an `action` method that contains code to be executed once all participants have arrived at the wait page. For example, this method can determine the winner of an auction and set each participant's payoff.
+A wait page can also define an `action` method that contains code to be executed once all players have arrived at the wait page. For example, this method can determine the winner of an auction and set each player's payoff.
 
 ### def title_text(self)
 
@@ -101,4 +101,4 @@ The text in the title of the wait page.
 The text in the body of the wait page.
 
 ## Currency formatting
-You can use the `currency()` function to convert integer amounts to formatted currency strings. For example, `currency(80)` returns `"$0.80"`. pTree defaults to USD, but you can set to any currency code by specifying `CURRENCY_CODE` in your project's `settings.py`. For example, you can set it to "EUR", "GBP", and so on.
+You can use the `currency()` function to convert integer amounts to formatted currency strings. For example, `currency(80)` returns `"$0.80"`. oTree defaults to USD, but you can set to any currency code by specifying `CURRENCY_CODE` in your project's `settings.py`. For example, you can set it to "EUR", "GBP", and so on.
