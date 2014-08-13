@@ -41,10 +41,10 @@ This method works in a similar way to pick_match_groups, except it has to do wit
 
 ## Accessing data from previous rounds
 
-If you will need to access data from the current subsession in a future subsession, you should store this data in the session player object, which persists across subsessions. Specifically, each session player has a field called `vars`, which is a dictionary that can store any data about the player. For example, if you ask the player's name in one subsession and you need to access it later, you would store it like this:
+If you will need to access data from the current subsession in a future subsession, you should store this data in the participant object, which persists across subsessions. Specifically, each participant has a field called `vars`, which is a dictionary that can store any data about the player. For example, if you ask the participant's name in one subsession and you need to access it later, you would store it like this:
 
-`self.player.session_player.vars['first name'] = 'Chris'`
+`self.player.participant.vars['first name'] = 'Chris'`
 
 Then in a future round, you would retrieve this value like this:
 
-`self.player.session_player.vars['first name']` # returns 'Chris'
+`self.player.participant.vars['first name']` # returns 'Chris'
