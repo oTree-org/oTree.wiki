@@ -3,7 +3,7 @@
 Choose where on your computer you want to store your oTree work.
 It can be anywhere, like a folder in "My Documents" or "Documents".
 
-Create a directory called 'oTree'.
+
 
 ## Create a virtualenv
 
@@ -49,24 +49,10 @@ If you get an error stating that "the execution of scripts is disabled," run the
 and try again.
 
 
-## Install oTree
 
-On your command line, type ``pip install django-otree``.
+## Git clone
 
-oTree is built on top of Django,
-which is the most popular web development framework for Python.
-When you install oTree, Django will get installed automatically.
-
-## Create your project
-
-Run the following command:
-
-`otree startproject _otree_experiments`
-
-On Windows, you may have to do `python venv\Scripts\otree startproject _otree_experiments`
-    
-This will create a `_otree_experiments` directory in your current directory. If it didn't
-work, see the [Django troubleshooting](https://docs.djangoproject.com/en/dev/faq/troubleshooting/#troubleshooting-django-admin-py) page.
+Git clone the repo
 
 Then change into that directory and run the following command (which creates the database):
 
