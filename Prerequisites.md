@@ -1,4 +1,4 @@
-## Command line
+## Basic understanding of command line
 
 You need a basic understanding of your operating system's command prompt.
 You should know common commands like ``ls``, ``cd``, and ``mv``,
@@ -20,7 +20,7 @@ Here is how to open your command prompt.
 - This will open Terminal.
 - You can now go to your Dock and CTRL-click to pull up the menu, then select Options->Keep In Dock.
 
-## Python
+## Python installation
 
 You will write your oTree apps in [Python](http://www.python.org/).
 
@@ -63,7 +63,7 @@ On Windows, if the system cannot find Pip, you might need to add it to your PATH
 
 `setx PATH "%PATH%;C:\Python27\Scripts"`
 
-### Editor
+### PyCharm
 
 Install [PyCharm](http://www.jetbrains.com/pycharm/).
 
