@@ -12,3 +12,4 @@
 * [[Admin]]
 * [[Running Lab Sessions]]
 * [[Deploying on Heroku]]
+* [[About Django]]
