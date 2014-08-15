@@ -14,20 +14,11 @@ Each Form class must contain inside it a `Meta` class:
 
 Your forms can also define the following methods:
 
-#### def initial_values(self)
-
-Allows you to pre-fill form fields with initial/default values. Return a dictionary where the keys are field names and the values are the inital values of those fields in the form.
-
-Example
-
-    def initial_values(self):
-        return {'my_field': self.treatment.initial_amount}
-
-#### def choices(self)
+#### `def choices(self)`
 
 Lets you specify choices for a dropdown field. Return a dictionary in the same format as `initial_values`. You can also set choices for a field in `models.py` using the `choices` argument, specifying choices here allows you to make the choices dynamic, i.e. they can depend on the current player/match/treatment/etc.
 
-#### def labels(self)
+#### `def labels(self)`
 
 Specify the labels of the fields. Return a dictionary in the same format as `initial_values`.
 
@@ -39,7 +30,7 @@ Example:
                    I want to send back:""".format(self.match.amount_offered,
                                                   self.match.amount_after_multiplying())}
 
-#### def order(self)
+#### `def order(self)`
 
 Return a list that specifies the order in which the fields are displayed. You can also intersperse content like subheadings and explanatory text between your form fields by using `HTML` objects as shown in this example:
 
@@ -51,7 +42,7 @@ Return a list that specifies the order in which the fields are displayed. You ca
             'field_c',
         ]
 
-#### {field_name}_error_message(self, value)
+#### `{field_name}_error_message(self, value)`
 
 oTree automatically validates all input submitted by the user. For example, if you have a form containing a `PositiveIntegerField`, oTree will not let the user submit values that are not positive integers, like `-1`, `1.5`, or `hello`.
 
@@ -62,6 +53,16 @@ For example, let's say your form has a field called `amount_returned`, which can
     def amount_returned_error_message(self, value):
         if value > self.match.amount_offered:
             return 'Amount returned cannot be greater than amount offered'
+
+#### `def initial_values(self)`
+
+Allows you to pre-fill form fields with initial/default values. Return a dictionary where the keys are field names and the values are the inital values of those fields in the form.
+
+Example
+
+    def initial_values(self):
+        return {'my_field': self.treatment.initial_amount}
+
     
 #### `def __init__(self, *args, **kwargs)`
 
