@@ -50,7 +50,7 @@ and try again.
 
 
 
-## Git clone
+## Clone the repository
 
 Create a GitHub account if you don't have one and install git, or the GitHub for Windows/Mac app.
 
