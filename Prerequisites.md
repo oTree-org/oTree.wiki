@@ -110,7 +110,7 @@ If you get an error stating that "the execution of scripts is disabled," run the
 and try again.
 
 
-### PyCharm
+## PyCharm
 
 Install [PyCharm](http://www.jetbrains.com/pycharm/).
 
@@ -125,28 +125,3 @@ or buy an Academic License for $29.
 
 You can use any Python editor you want,
 but this documentation gives instructions assuming you are using PyCharm.
-	
-### Learning
-
-You should have intermediate knowledge of Python to use oTree.
-
-If you have programmed before in another programming language like Java, C#, C++, or Ruby,
-Python will be very easy for you to pick up. Experience with scientific computing languages like R, Matlab, or Stata can also help,
-but there will be more new concepts to learn.
-
-You should at least understand the basics: 
-
-* Variables
-* Functions and return statements
-* `if` statements, boolean logic (`and`, `or`), and equality testing (`==`)
-* Lists
-* Dictionaries
-* `for` loops (or even better, list comprehensions)
-* Classes: you don't need deep understanding of classes and objects, but should know how attributes and methods work, and the meaning of `self`.
-
-If you need to learn Python, there are many good tutorials on the web you can choose from, such as:
-
-* The [Codecademy](http://www.codecademy.com/tracks/python) interactive tutorial that runs in your browser.
-* [Learn Python the Hard Way](http://learnpythonthehardway.org/book/) (You can skip Exercises 11-17.)
-
-Though you don't necessarily need to complete the entire tutorials. You might want to try diving into oTree and seeing what concepts you understand and don't understand, and then educating yourself on those.
