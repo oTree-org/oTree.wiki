@@ -5,7 +5,7 @@ You will be testing your app frequently during development, so that you can see 
 
 To help with launching your app, there is a script in your project's root directory called `recreate_environment.py`. You can run it as follows:
 
-    `python recreate_environment.py local`
+    `python recreate_environment.py`
 
 This command will launch your app in one command. It does the following:
 
