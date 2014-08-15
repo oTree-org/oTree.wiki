@@ -3,20 +3,16 @@ This page describes how to write a oTree app.
 ## Creating the app
 
 First, choose a name for your app that is descriptive and short,
-since you will be typing it and using it frequently.
-For example, if you are implementing the [prisoner's dilemma](http://en.wikipedia.org/wiki/Prisoner's_dilemma),
-you can choose the name `prisoner`.
-If you are implementing the [public goods game](http://en.wikipedia.org/wiki/Public_goods_game),
-you can choose the name `publicgoods`.
+since you will be typing it and using it frequently. See existing games in the library for examples.
 
 At your command line, go inside your project directory (the directory containing `manage.py`),
 and run this command, where `your_app_name` is the name you have chosen for your app:
 
     otree startapp your_app_name
 
-Note: nn Windows, you may have to do:
+Note: on Windows, you may have to :
 
-    python ..\venv\Scripts\otree startapp your_app_name
+    python [path to your venv]\Scripts\otree startapp your_app_name
     
 This will create a new app based on a oTree template, with most of the structure already set up for you.
 
@@ -47,6 +43,7 @@ When the project opens, on the left-hand site you should see a directory tree th
             __init__.py
             forms.py
             models.py
+            tests.py
             views.py
 
 ## Install your new app
