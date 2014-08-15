@@ -52,15 +52,17 @@ and try again.
 
 ## Git clone
 
-Git clone the repo
+Create a GitHub account if you don't have one and install git, or the GitHub for Windows/Mac app.
 
-Then change into that directory and run the following command (which creates the database):
+Then clone this repository: git@github.com:oTree-org/oTree.git
+
+Change into the oTree directory (the one containing `manage.py`), and run the following command (which creates the database):
 
 `python manage.py syncdb`
 	
 ## Test that it worked
 
-Let's verify this worked. Change into the outer `_otree_experiments` directory and run the command `python manage.py runserver`.
+Let's verify this worked. Change into the `oTree` directory and run the command `python manage.py runserver`.
 You'll see the following output on the command line::
 
     Validating models...
