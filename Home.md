@@ -21,7 +21,7 @@ Modify one of the apps in the library by modifying its `models.py`, `forms.py`, 
 * Edit the app's `models.py`, `forms.py`, `views.py`, and templates. 
 * Add an entry to `_otree_experiments/settings.py`
 
-### Test your new app
+### Test your changes
 
 * `python recreate_environment.py`
 * `python manage.py runserver`
