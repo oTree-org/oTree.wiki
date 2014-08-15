@@ -15,10 +15,10 @@ Here is what the code of a page should define (along with what attribute/method 
 
 ## Page
 
-### player, match, treatment, subsession
+### `player, match, treatment, subsession`
 These attributes are provided automatically. For example, inside a method definition, you can access the current player with `self.player`, just as you can in `models.py` or `forms.py`.
 
-### template_name
+### `template_name`
 
 The name of the HTML template to display.
 
@@ -28,7 +28,7 @@ Example:
     # to '/app_name/MyView.html'
     template_name = 'app_name/MyView.html'
     
-### def get_form_class(self)
+### `def get_form_class(self)`
 
 The form to display on this page. Usually, this will be the name of a form class defined in your `forms.py`.
 (See the forms page for more info.)
@@ -38,7 +38,7 @@ Example:
     def get_form_class(self):
         return app_name.MyForm
 
-### def variables_for_template(self)
+### `def variables_for_template(self)`
 
 Get any variables that will be passed to the HTML template. Add them to the dictionary as key-value pairs.
 
@@ -53,7 +53,7 @@ Note that this method will be re-executed each time the player refreshes the pag
     if self.player.payoff is None:
         self.player.payoff = randint(0,100)
 
-### def participate_condition(self)
+### `def participate_condition(self)`
 
 Should return True if the page should be shown, and False if the page should be skipped. Default behavior is to show the page.
 
@@ -62,13 +62,13 @@ For example, if you only want a page to be shown to P2 in each match:
     def participate_condition(self):
         return self.player.index_among_players_in_match == 2
     
-### def after_valid_form_submission(self)
+### `def after_valid_form_submission(self)`
 
 After the player submits the form, oTree makes sure that it has all the required values (and re-displays to the player with errors otherwise).
 
 Here you can put anything additional that should happen after the form validates. If you don't need anything to be done, it's OK to leave this method blank, or to leave it out entirely.
 
-## def variables_for_all_templates(self)
+## `def variables_for_all_templates(self)`
 
 This function is useful when you need certain variables to be passed to multiple pages in your app.
 Instead of repeating the same values in each `variables_for_template`, you can define it in this function at the top of your views.py.
@@ -88,11 +88,11 @@ If you have a wait page in your sequence of pages, then oTree waits until all pl
 
 Wait pages can define the following methods:
 
-### def action(self)
+### `def action(self)`
 
 A wait page can also define an `action` method that contains code to be executed once all players have arrived at the wait page. For example, this method can determine the winner of an auction and set each player's payoff.
 
-### def title_text(self)
+### `def title_text(self)`
 
 The text in the title of the wait page.
 
@@ -101,4 +101,4 @@ The text in the title of the wait page.
 The text in the body of the wait page.
 
 ## Currency formatting
-You can use the `currency()` function to convert integer amounts to formatted currency strings. For example, `currency(80)` returns `"$0.80"`. oTree defaults to USD, but you can set to any currency code by specifying `CURRENCY_CODE` in your project's `settings.py`. For example, you can set it to "EUR", "GBP", and so on.
+You can use the `Money` function to convert integer amounts to formatted currency strings. For example, `Money(5.10)` returns `"$5.10"`. oTree defaults to USD, but you can set to any currency code by specifying `CURRENCY_CODE` in your project's `settings.py`. For example, you can set it to "EUR", "GBP", and so on.
