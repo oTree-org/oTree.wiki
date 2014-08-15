@@ -4,52 +4,6 @@ Choose where on your computer you want to store your oTree work.
 It can be anywhere, like a folder in "My Documents" or "Documents".
 
 
-
-## Create a virtualenv
-
-Open the 'oTree' directory in your command line,
-and type the following command:
-
-    virtualenv venv
-
-This will create an isolated Python environment.
-This means you won't need administrator permissions to install libraries.
-It also means that your your oTree programs will not break when a system-wide Python library is updated,
-so your oTree experiment will still run the same way a year from now.
-
-### Mac
-
-Go to your home directory (which appears in the sidebar of Finder windows),
-and create a new file in TextEdit called '.bash_profile' (or open it if it already exists).
-Add the following line::
-
-    source /home/[path to your oTree directory]/venv/bin/activate
-
-Then save and close the file. Open a new Terminal window.
-You should see ``(venv)`` at the beginning of your prompt.
-
-### Windows
-
-In PowerShell, type::
-
-    notepad $profile
-
-(You may be prompted to create a new file, which you should do.)
-Add the following line (including the dot at the beginning)::
-
-    . "C:\[path to your virtual environment]\venv\Scripts\activate.ps1"
-    
-Then save and close the file. Open a new PowerShell window.
-You should see ``(venv)`` at the beginning of your prompt.
-
-If you get an error stating that "the execution of scripts is disabled," run the command
-
-`Set-ExecutionPolicy Unrestricted`
-
-and try again.
-
-
-
 ## Clone the repository
 
 Create a GitHub account if you don't have one and install git, or the GitHub for Windows/Mac app.
