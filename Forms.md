@@ -63,7 +63,7 @@ For example, let's say your form has a field called `amount_returned`, which can
         if value > self.match.amount_offered:
             return 'Amount returned cannot be greater than amount offered'
     
-#### def __init__(self, *args, **kwargs)
+#### `def __init__(self, *args, **kwargs)`
 
 The list `fields` (within the Meta class, see top of page) defines the field names that are included in the form. This list is static. However, if you want to dynamically customize this list, e.g. remove a choice depending on previous player or experimenter input, you can do so using the `__init__` method.
 
