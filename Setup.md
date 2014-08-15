@@ -54,9 +54,9 @@ and try again.
 
 Create a GitHub account if you don't have one and install git, or the GitHub for Windows/Mac app.
 
-Then clone this repository: git@github.com:oTree-org/oTree.git
+Then clone this repository: `git@github.com:oTree-org/oTree.git`. If you are using GitHub for Windows, go [here](https://github.com/oTree-org/otree) and click "Clone in Desktop".
 
-Change into the oTree directory (the one containing `manage.py`), and run the following command (which creates the database):
+Change into the `oTree` directory (the one containing `manage.py`), and run the following command (which creates the database):
 
 `python manage.py syncdb`
 	
