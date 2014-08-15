@@ -54,4 +54,4 @@ Go to ``_otree_experiments/settings.py`` and append your app's name (as a string
         'myappname',
     ]
 
-Then go to `_otree_experiments/session.py` and append your app's name (as a string) to `subsession_names`.
+Then go to `_otree_experiments/session.py` and create an entry for your app that looks like the other entries (more on how to customize that later).
