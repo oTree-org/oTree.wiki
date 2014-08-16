@@ -1,6 +1,6 @@
-See the topics in the sidebar.
+See the topics in the sidebar. Below is a summary of the steps in oTree development.
 
-## Quick setup
+### Setup
 
     git clone git@github.com:oTree-org/oTree.git
     cd oTree
@@ -8,18 +8,18 @@ See the topics in the sidebar.
     python recreate_environment.py
     python manage.py runserver
 
-## Writing an app
+### Developing an app
 
-### Modify an existing app
+#### Modify an existing app
 Modify one of the apps in the library by modifying its `models.py`, `forms.py`, `views.py`, and templates as necessary.
 
-### Test your changes
+#### Test your changes
 
 * `python recreate_environment.py`
 * `python manage.py runserver`
 * Launch your browser to `http://127.0.0.1:8000/` and click on your session.
 
-### Create a new app
+#### Create a new app
 
     otree startapp myappname
     
