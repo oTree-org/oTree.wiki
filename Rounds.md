@@ -11,7 +11,7 @@ Subsession objects have attributes `round_number` and `number_of_rounds`. `round
 
 For the first round, the players are randomly matched with one another, and treatments are randomly chosen. By default, the treatments and matches chosen are kept the same for subsequent round. If you would like to change this, you can define either of the following methods in `models.py` on the `Subsession` model:
 
-### def pick_match_groups(self, previous_round_match_groups)
+### `def pick_match_groups(self, previous_round_match_groups)`
 
 This method defines how players should be grouped into matches with one another, e.g. partner matching, stranger matching, perfect stranger, etc.
 
@@ -36,16 +36,21 @@ If you want players to be reassigned to the same groups but to have roles random
 
 [TODO: oTree should implement the most common matching algorithms like stranger, perfect stranger, etc.]
 
-### def pick_treatments(self, previous_round_treatments)
+### `def pick_treatments(self, previous_round_treatments)`
 
 This method works in a similar way to pick_match_groups, except it has to do with randomizing matches to treatments. [TODO: finish this]
 
 ## Accessing data from previous rounds
 
-If you will need to access data from the current subsession in a future subsession, you should store this data in the participant object, which persists across subsessions. Specifically, each participant has a field called `vars`, which is a dictionary that can store any data about the player. For example, if you ask the participant's name in one subsession and you need to access it later, you would store it like this:
+Player objects have a method `me_in_previous_rounds()` that returns a list of players representing the same participant in previous rounds of the same app. For example, if you wanted to calculate a participant's payoff for all rounds of a game:
+
+        me_in_previous_rounds = self.player.me_in_previous_rounds()
+        cumulative_payoff = sum(p.payoff for p in me_in_previous_rounds) + self.player.payoff
+
+This only works if the same app is repeated for multiple rounds. If you want to pass data between subsessions of different app types, you should store this data in the participant object, which persists across subsessions. Each participant has a field called `vars`, which is a dictionary that can store any data about the player. For example, if you ask the participant's name in one subsession and you need to access it later, you would store it like this:
 
 `self.player.participant.vars['first name'] = 'Chris'`
 
-Then in a future round, you would retrieve this value like this:
+Then in a future subsession, you would retrieve this value like this:
 
 `self.player.participant.vars['first name']` # returns 'Chris'
