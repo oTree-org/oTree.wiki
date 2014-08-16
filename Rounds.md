@@ -4,7 +4,8 @@ To create a session with multiple rounds of the same game, just repeat the app's
 
 ### Round numbers
 
-Subsession objects have an attribute `round_number` that returns the current round number, starting from 1. In the example above, the `round_number` attributes of the prisoner subsessions would be 1, 2, 3, and 4.
+Subsession objects have attributes `round_number` and `number_of_rounds`. `round_number` returns the current round number, starting from 1. In the example above, the `round_number` attributes of the prisoner subsessions would be 1, 2, 3, and 4, and `number_of_rounds` would be 4.
+
 
 ### Matching and randomization
 
