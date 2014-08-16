@@ -42,7 +42,7 @@ This method works in a similar way to pick_match_groups, except it has to do wit
 
 ## Accessing data from previous rounds
 
-Player objects have a method `me_in_previous_rounds()` that returns a list of players representing the same participant in previous rounds of the same app. For example, if you wanted to calculate a participant's payoff for all rounds of a game:
+Player objects have a method `me_in_previous_rounds()` that returns a list of players representing the same participant in previous rounds of the same app. For example, if you wanted to calculate a participant's payoff for all previous rounds of a game, plus the current one:
 
         me_in_previous_rounds = self.player.me_in_previous_rounds()
         cumulative_payoff = sum(p.payoff for p in me_in_previous_rounds) + self.player.payoff
