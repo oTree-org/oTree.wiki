@@ -47,6 +47,8 @@ Player objects have a method `me_in_previous_rounds()` that returns a list of pl
         me_in_previous_rounds = self.player.me_in_previous_rounds()
         cumulative_payoff = sum(p.payoff for p in me_in_previous_rounds) + self.player.payoff
 
+## Data from previous subsessions in different apps
+
 This only works if the same app is repeated for multiple rounds. If you want to pass data between subsessions of different app types, you should store this data in the participant object, which persists across subsessions. Each participant has a field called `vars`, which is a dictionary that can store any data about the player. For example, if you ask the participant's name in one subsession and you need to access it later, you would store it like this:
 
 `self.player.participant.vars['first name'] = 'Chris'`
