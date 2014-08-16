@@ -15,7 +15,7 @@ Change into the `oTree` directory (the one containing `requirements.txt`), and r
 
 `pip install -r requirements.txt`
 
-On Windows, this command will often fail because the `psycopg2` package often cannot be installed on Windows. A workaround is to run the below PowerShell command, which will install every other package in the list:
+On Windows, this command will often fail because the `psycopg2` package often cannot be installed on Windows. However, this package is not necessary on Windows, so you can instead run the below PowerShell command, which will install all other packages in the list:
 
 `gc .\requirements.txt | foreach {pip install $_}`
 
