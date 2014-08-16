@@ -13,6 +13,12 @@ See the topics in the sidebar.
 ### Modify an existing app
 Modify one of the apps in the library by modifying its `models.py`, `forms.py`, `views.py`, and templates as necessary.
 
+### Test your changes
+
+* `python recreate_environment.py`
+* `python manage.py runserver`
+* Launch your browser to `http://127.0.0.1:8000/` and click on your session.
+
 ### Create a new app
 
     otree startapp myappname
@@ -20,9 +26,3 @@ Modify one of the apps in the library by modifying its `models.py`, `forms.py`, 
 * In `_otree_experiments/settings.py`, add `myappname` to `INSTALLED_PTREE_APPS`.
 * Edit the app's `models.py`, `forms.py`, `views.py`, and templates. 
 * Add an entry to `_otree_experiments/settings.py`
-
-### Test your changes
-
-* `python recreate_environment.py`
-* `python manage.py runserver`
-* Launch your browser to `http://127.0.0.1:8000/` and click on your session.
