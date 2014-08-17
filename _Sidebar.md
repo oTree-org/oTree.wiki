@@ -8,7 +8,7 @@
 * [[Templates]]
 * [[Rounds]]
 * [[Trying Your App]]
-* [[Automated Tests]]
+* [[Test Bots]]
 * [[Admin]]
 * [[Running Lab Sessions]]
 * [[Deploying on Heroku]]
