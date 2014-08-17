@@ -88,9 +88,9 @@ If you have a wait page in your sequence of pages, then oTree waits until all pl
 
 Wait pages can define the following methods:
 
-### `def action(self)`
+### `def after_all_players_arrive(self)`
 
-A wait page can also define an `action` method that contains code to be executed once all players have arrived at the wait page. For example, this method can determine the winner of an auction and set each player's payoff.
+A wait page can also define an `after_all_players_arrive` method that contains code to be executed once all players have arrived at the wait page. For example, this method can determine the winner of an auction and set each player's payoff.
 
 ### `def title_text(self)`
 
