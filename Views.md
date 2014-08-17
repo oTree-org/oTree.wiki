@@ -96,7 +96,7 @@ A wait page can also define an `after_all_players_arrive` method that contains c
 
 The text in the title of the wait page.
 
-### def body_text(self)
+### `def body_text(self)`
 
 The text in the body of the wait page.
 
