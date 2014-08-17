@@ -2,9 +2,22 @@ Automated tests are an essential part of building a oTree app. You can easily pr
 
 Tests with dozens of bots complete with in seconds, and afterward automated tests can be run to verify correctness of the app (e.g. to ensure that payoffs are being calculated correctly).
 
-This automated test system is a major advantage for oTree. It saves the programmer the time and frustration of having to re-test the application every time something is changed.
+This automated test system saves the programmer the time and frustration of having to re-test the application every time something is changed.
 
-### tests.py
+### Launching tests
+To test, run the following command from your project's root directory:
+
+    python manage.py test [SessionName]
+
+Note that rather than entering the name of the app, you enter the name of your session, as specified by the argument you pass to `session.py`'s `create` function. You can also omit this argument to test the default session: `python manage.py test`.
+
+This command will test the session, with the number of participants specified in `session.py`. For example, if `session.py` has `num_players` set to 30, that means when you run the tests, 30 bots will be instantiated and will play concurrently.
+
+To run tests for all sessions in `session.py`, run:
+
+    python manage.py test_all
+
+### Writing tests
 
 Tests are contained in your app's `tests.py`. Fill out the `play()` method of your `PlayerBot` (and `ExperimenterBot` if you have experimenter pages. It should simulate each page submission. For example:
 
@@ -46,16 +59,7 @@ To get the maximal benefit, your bot should thoroughly test all parts of your co
     `self.submit(views.Offer, {'offer': random.randint(0,100)})`
 
 
-
 Bots can either be programmed to simulate playing the game according to an ordinary strategy, or to test "boundary conditions" (e.g. by entering invalid input to see if the application correctly rejects it). Or yet the bot can enter random input on each page. 
 
 If your app has [[Experimenter Pages]], you can also implement the `play` method on the `ExperimenterBot`.
 
-### Launching tests
-To test, run the following command from your project's root directory:
-
-    python manage.py test [SessionName]
-
-Note that rather than entering the name of the app, you enter the name of your session, as specified by the argument you pass to `session.py`'s `create` function. You can also omit this argument to test the default session: `python manage.py test`.
-
-This command will test the session, with the number of participants specified in `session.py`. For example, if `session.py` has `num_players` set to 30, that means when you run the tests, 30 bots will be instantiated and will play concurrently.
