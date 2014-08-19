@@ -1,3 +1,5 @@
+This wiki contains the information you need to create and run your own economics experiments with [oTree](http://www.otree.org/).
+
 See the topics in the sidebar. Below is a summary of the steps in oTree development.
 
 ### Setup
