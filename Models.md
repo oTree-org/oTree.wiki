@@ -1,5 +1,3 @@
-## Introduction to models
-
 The purpose of running an experiment is to record data:
 * what treatments are in your experiment, what games were played in those treatments,
 * what the results were,
