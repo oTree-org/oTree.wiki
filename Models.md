@@ -70,6 +70,8 @@ Matches represent multiplayer games, where there is some interaction between pla
 
 On your match model you can define fields to store the results of a particular match (e.g. what the score was).
 
+`players_per_match` should be set to the number of players in a match of this game type. For example, in a 2-player game like an ultimatum game or prisoner's dilemma, you would set this to 2. If your app does not involve interaction between players, e.g. it is a survey or questionnaire, just set it to 1.
+
 Matches have a method called `get_player_by_index()`. The argument to this method is an integer; this function retrieves the player in the match whose `index_among_players_in_match` is that integer. So to get player 1 in a match, you would do `p1 = self.match.get_player_by_index()`.
 
 There is also a similar method `get_player_by_role()`. The argument to this method is a string that looks up the player by their role value. (If you use this method, you must define the `role` method on the player model, which should return a string that depends on `index_among_players_in_match`.)
@@ -103,7 +105,5 @@ If your subsession only has 1 treatment group, your `treatments()` function shou
 ### Subsession
 
 Your subsession model can define any fields that are common to all players in the subsession.
-
-`players_per_match` should be set to the number of players in a match of this game type. For example, in a 2-player game like an ultimatum game or prisoner's dilemma, you would set this to 2. If your app does not involve interaction between players, e.g. it is a survey or questionnaire, just set it to 1.
 
 `name_in_url` is an attribute that defines the name this app has in the URLs, which players may see.
