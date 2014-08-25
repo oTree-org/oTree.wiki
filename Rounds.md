@@ -51,7 +51,7 @@ Similarly, subsession objects have a method `previous_rounds` that works the sam
 
 ## Accessing data from previous subsessions in different apps
 
-This only works if the same app is repeated for multiple rounds. If you want to pass data between subsessions of different app types, you should store this data in the participant object, which persists across subsessions. Each participant has a field called `vars`, which is a dictionary that can store any data about the player. For example, if you ask the participant's name in one subsession and you need to access it later, you would store it like this:
+The above method only works if the same app is repeated for multiple rounds. If you want to pass data between subsessions of different app types (e.g. the participant is in the questionnaire and needs to see data from their ultimatum game results), you should store this data in the participant object, which persists across subsessions. Each participant has a field called `vars`, which is a dictionary that can store any data about the player. For example, if you ask the participant's name in one subsession and you need to access it later, you would store it like this:
 
 `self.player.participant.vars['first name'] = 'Chris'`
 
