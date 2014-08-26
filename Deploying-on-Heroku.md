@@ -1,3 +1,5 @@
+TODO: add content about:
+
 * Procfile
 * requirements.txt
 * env vars (heroku config)
