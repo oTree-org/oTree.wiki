@@ -1,4 +1,4 @@
-#### Creating sessions
+### Creating sessions
 
 To create a session, run the `create_sessions` command from your project's root directory. For example, if you are running a session called `"My_Session"` in `session.py`, and want to give it the label "Tuesday 3PM", run the following command:
 
@@ -8,14 +8,29 @@ If you wanted to create 5 sessions at once, you could add a numeric argument:
 
     python manage.py create_sessions My_Session 5 --label "Tuesday"
 
-#### Opening links
+### Opening links
 
-To launch a session, each player must open their unique player link.
+To launch a session, each participant must open their link. There are 2 options for how to open URLs.
+
+#### Lab
+
+In the admin interface, go to the "global data" section, and copy the "lab link". This is a permanent URL that will last as long as you use the same server [TODO: finish]
+
+Each workstation has a permanent URL that, when clicked, will route the participant to the currently active session.
+
+
+choose an active session from the dropdown. Then, copy 
+
+
+#### Unique URLs
+
+
+
 
 If you are running your experiment in a lab, you should deploy the links to the target workstations using whatever means is available to you. If you have a tool that can push distinct URLs to each PC in the lab, you can use that. Or you can set up a unique email account for each workstation, and then send the unique links to PCs using a mail merge. Then open the link on each PC.
 
 #### Player labels
-oTree uses a unique code to identify each player. However, you can assign each session participant a "label" that can be any convenient way to identify them to you, such as:
+oTree uses a unique code to identify each participant. However, you can assign each session participant a "label" that can be any convenient way to identify them to you, such as:
 
 * Name
 * Computer workstation number
