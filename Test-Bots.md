@@ -5,13 +5,13 @@ Tests with dozens of bots complete with in seconds, and afterward automated test
 This automated test system saves the programmer the time and frustration of having to re-test the application every time something is changed.
 
 ### Launching tests
+oTree tests entire sessions, rather that individual apps in isolation. This is to make sure the entire session runs, just as participants will play it in the lab.
+
 Let's say you want to test the session named "Ultimatum Game" in `session.py`. To test, run the following command from your project's root directory:
 
     python manage.py test "Ultimatum game"
 
-Note that rather than entering the name of the app, you enter the name of your session, as specified by the argument you pass to `session.py`'s `create` function. You can also omit this argument to test the default session: `python manage.py test`.
-
-This command will test the session, with the number of participants specified in `session.py`. For example, if `session.py` has `num_players` set to 30, that means when you run the tests, 30 bots will be instantiated and will play concurrently.
+This command will test the session, with the number of participants specified in `session.py`. For example, `participants_per_session` is 30, then when you run the tests, 30 bots will be instantiated and will play concurrently.
 
 To run tests for all sessions in `session.py`, run:
 
