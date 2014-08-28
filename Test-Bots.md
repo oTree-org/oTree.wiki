@@ -5,9 +5,9 @@ Tests with dozens of bots complete with in seconds, and afterward automated test
 This automated test system saves the programmer the time and frustration of having to re-test the application every time something is changed.
 
 ### Launching tests
-To test, run the following command from your project's root directory:
+Let's say you want to test the session named "Ultimatum Game" in `session.py`. To test, run the following command from your project's root directory:
 
-    python manage.py test [SessionName]
+    python manage.py test "Ultimatum game"
 
 Note that rather than entering the name of the app, you enter the name of your session, as specified by the argument you pass to `session.py`'s `create` function. You can also omit this argument to test the default session: `python manage.py test`.
 
