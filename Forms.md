@@ -42,7 +42,7 @@ Return a list that specifies the order in which the fields are displayed. You ca
             'field_c',
         ]
 
-#### `{field_name}_error_message(self, value)`
+#### `def {field_name}_error_message(self, value)`
 
 oTree automatically validates all input submitted by the user. For example, if you have a form containing a `PositiveIntegerField`, oTree will not let the user submit values that are not positive integers, like `-1`, `1.5`, or `hello`.
 
