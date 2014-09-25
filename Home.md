@@ -25,6 +25,6 @@ Modify one of the apps in the library by modifying its `models.py`, `forms.py`, 
 
     otree startapp myappname
     
-* In `_otree_experiments/settings.py`, add `myappname` to `INSTALLED_PTREE_APPS`.
+* In `_otree_experiments/settings.py`, add `myappname` to `INSTALLED_OTREE_APPS`.
 * Edit the app's `models.py`, `forms.py`, `views.py`, and templates. 
 * Add an entry to `_otree_experiments/settings.py`
