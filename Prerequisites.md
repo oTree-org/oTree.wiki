@@ -2,25 +2,7 @@ This page is written for people who may not have Python development experience, 
 
 ## Basic understanding of command line
 
-You need a basic understanding of your operating system's command prompt.
-You should know common commands like ``ls``, ``cd``, ``mv``, and ``sudo``,
-and how to launch a program by entering its name at the command prompt.
-Here is how to open your command prompt.
-
-### Windows
-
-- Click Start.
-- In "Search programs and files" type: powershell
-- Right-click on the app icon, then click "Run as administrator"
-
-### Mac OS X
-
-- Hold down COMMAND and hit the spacebar.
-- In the top right the blue "search bar" will pop up.
-- Type: terminal
-- Click on the Terminal application that looks kind of like a black box.
-- This will open Terminal.
-- You can now go to your Dock and CTRL-click to pull up the menu, then select Options->Keep In Dock.
+You need a basic understanding of your operating system's command prompt (Terminal on Mac, or PowerShell on Windows), like ``ls``, ``cd``, ``mv``, and ``sudo``.
 
 ## Python installation
 
