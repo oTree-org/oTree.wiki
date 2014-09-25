@@ -1,4 +1,4 @@
-This page is written for people who may not have Python development experience, and covers the basics of the command line, Python, pip, virtualenv, and an IDE. If you know about these tools, you can skip this page, except note that it's highly encouraged to develop your oTree apps with PyCharm, since oTree has special integration with PyCharm's autocompletion features.
+This page is written for people who may not have Python development experience, and covers the basics of the command line, Python, pip, virtualenv, and an IDE. If you know about these tools, you can skip this page.
 
 ## Basic understanding of command line
 
