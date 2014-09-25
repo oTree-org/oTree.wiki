@@ -8,9 +8,6 @@ You need a basic understanding of your operating system's command prompt (Termin
 
 You will write your oTree apps in [Python](http://www.python.org/).
 
-Python is an easy-to-learn yet powerful and versatile programming language.
-It is very popular and has a great ecosystem of tutorials, libraries, and tools.
-
 ### Installation
 
 #### Python interpreter
