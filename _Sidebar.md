@@ -1,5 +1,6 @@
 * [[Prerequisites]]
 * [[Setup]]
+* [[PyCharm]]
 * [[Sessions]]
 * [[Apps]]
 * [[Models]]
