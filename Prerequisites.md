@@ -3,7 +3,7 @@ This page is written for people who may not have Python development experience, 
 ## Basic understanding of command line
 
 You need a basic understanding of your operating system's command prompt.
-You should know common commands like ``ls``, ``cd``, and ``mv``,
+You should know common commands like ``ls``, ``cd``, ``mv``, and ``sudo``,
 and how to launch a program by entering its name at the command prompt.
 Here is how to open your command prompt.
 
