@@ -6,7 +6,10 @@ See the topics in the sidebar. Below is a summary of the steps in oTree developm
 
     git clone git@github.com:oTree-org/oTree.git
     cd oTree
-    pip install -r requirements.txt #on Windows: gc .\requirements.txt | foreach {pip install $_}
+    # if you are using Mac
+    cat requirements.txt | while read PACKAGE; do pip install "$PACKAGE"; done
+    # if you are using Windows
+    gc .\requirements.txt | foreach {pip install $_}
     python recreate_environment.py
     python manage.py runserver
 
