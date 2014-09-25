@@ -5,7 +5,6 @@ This page is written for people who may not have Python development experience, 
 You need a basic understanding of your operating system's command prompt (Terminal on Mac, or PowerShell on Windows), like ``ls``, ``cd``, ``mv``, and ``sudo``.
 
 ## Python installation
-
 You will write your oTree apps in [Python](http://www.python.org/).
 
 ### Installation
