@@ -14,9 +14,9 @@ You will write your oTree apps in [Python](http://www.python.org/).
 
 Install [Python](http://www.python.org/) version 2.7 (not 3.X).
 
-On Windows, be sure to check the option to add Python to your PATH while installing.
+On Windows, select the option to add Python to your PATH while installing.
 
-On Mac/Unix, it is very likely that Python is already installed. Open the Terminal and write ``python`` and hit Enter. If you get something like `-bash: python: command not found` you will have to install it yourself. Otherwise, you're good.
+On Mac/Unix, it is very likely that Python is already installed. Open the Terminal and write ``python`` and hit Enter. If you get something like `-bash: python: command not found` you will have to install it yourself.
 
 #### Pip
 
