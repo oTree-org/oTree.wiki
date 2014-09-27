@@ -19,18 +19,14 @@ You just have to define 2 blocks:
     
     {% block content %}
         Body HTML goes here.
-    {% endblock %}
 
-The form is automatically inserted into the page.
+        {% formrow form.contribution with label="What is your contribution?" %}
+
+        {% next_button %}
+    {% endblock %}
 
 You may want to define your own base template rather than using oTree's built-in base template.
 This is useful when you want to customize the appearance or functionality (e.g. by adding custom CSS or JavaScript), or customize the structure of HTML headings. This is easily done. Just edit the file `_otree_experiments/templates/global/Base.html`.
-
-If you want content to appear below the submit button, define the following block:
-
-    {% block content_below_submit_button %}
-        Below submit button HTML.
-    {% endblock %}
 
 ### Static files
 
