@@ -106,7 +106,7 @@ Your subsession model can define any fields that are common to all players in th
 
 `name_in_url` is an attribute that defines the name this app has in the URLs, which players may see.
 
-### Defining fields
+### Fields used in forms
 
 #### `def {field_name}_choices(self)`
 
