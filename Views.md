@@ -28,15 +28,13 @@ Example:
     # to '/app_name/MyView.html'
     template_name = 'app_name/MyView.html'
     
-### `def get_form_class(self)`
+### `form_models`
 
-The form to display on this page. Usually, this will be the name of a form class defined in your `forms.py`.
-(See the forms page for more info.)
+* The model that this form modifies. It will most commonly be `models.Player` or `models.Match`.
 
-Example:
+### `form_fields`
 
-    def get_form_class(self):
-        return app_name.MyForm
+* A list of the field names from the model specified in `form_model` to include in the form.
 
 ### `def variables_for_template(self)`
 
