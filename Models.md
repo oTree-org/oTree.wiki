@@ -105,3 +105,29 @@ If your subsession only has 1 treatment group, your `treatments()` function shou
 Your subsession model can define any fields that are common to all players in the subsession.
 
 `name_in_url` is an attribute that defines the name this app has in the URLs, which players may see.
+
+### Defining fields
+
+#### `def {field_name}_choices(self)`
+
+If this method is defined, the default form widget will be a select box with these choices instead of the standard text field. This should return a list of values. If you would like a specially formatted value displayed to the user, you can return a list consisting itself of tuples of exactly two items (e.g. [(A, B), (A, B) ...]) to use as choices for this field. The first element in each tuple is the actual value to be set on the model, and the second element is the human-readable name. For example:
+
+    def year_in_school_choices(self):
+        return [
+            ('FR', 'Freshman'),
+            ('SO', 'Sophomore'),
+            ('JR', 'Junior'),
+            ('SR', 'Senior'),
+    ]
+
+#### `def {field_name}_error_message(self, value)`
+
+oTree automatically validates all input submitted by the user. For example, if you have a form containing a `PositiveIntegerField`, oTree will not let the user submit values that are not positive integers, like `-1`, `1.5`, or `hello`.
+
+Additionally, You can define a method called `[your field name]_error_message` that does additional validation of any form field.
+
+For example, let's say your form has a field called `amount_returned`, which cannot be greater than the match's `amount_offered`. You would enforce this as follows:
+
+    def amount_returned_error_message(self, value):
+        if value > self.match.amount_offered:
+            return 'Amount returned cannot be greater than amount offered'
