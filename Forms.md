@@ -1,3 +1,5 @@
+FIXME: forms.py has been removed; update this page to reflect this.
+
 Most of your app's Views will display a form to the player.
 
 Your forms are defined in ``forms.py`` in your app. [[Views]] explains how to include these forms in your pages.
