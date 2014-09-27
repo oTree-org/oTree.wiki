@@ -1,4 +1,4 @@
-FIXME: forms.py has been removed; update this page to reflect this.
+_FIXME: forms.py has been removed; update this page to reflect this._
 
 Most of your app's Views will display a form to the player.
 
