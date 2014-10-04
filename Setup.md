@@ -3,21 +3,26 @@
 Choose where on your computer you want to store your oTree work.
 It can be anywhere, like a folder in "My Documents" or "Documents".
 
+## Fork our repository
+
+Create a GitHub account if you don't have one and install the git command line application.
+
+Go to https://github.com/oTree-org/otree, and in the top-right corner of the page, click Fork.
 
 ## Clone the repository
 
-Create a GitHub account if you don't have one and install git, or the GitHub for Windows/Mac app.
+Right now, you have a fork of the oTree repository on GitHub, but you don't have the files in that repository on your computer. Let's create a clone of your fork locally on your computer.
 
-Then clone this repository: `git@github.com:oTree-org/oTree.git`. If you are using GitHub for Windows, go [here](https://github.com/oTree-org/otree) and click "Clone in Desktop".
+1. On GitHub, navigate to your fork of the oTree repository.
+2. In the right sidebar of your fork's repository page, copy the clone URL for your fork.
+3. Open Terminal (for Mac and Linux users) or the command line (for Windows users).
+4. Enter `git clone https://github.com/YOUR-USERNAME/oTree.git` 
+5. Enter `git remote add upstream https://github.com/oTree-org/oTree.git`
 
 ## Install dependencies
-Change into the `oTree` directory (the one containing `requirements.txt`), and run the following command:
+Change into the `oTree` directory (the one containing `requirements_base.txt`), and run the following command:
 
-`pip install -r requirements.txt`
-
-On Windows, this command will often fail because the `psycopg2` package often cannot be installed on Windows. However, this package is not necessary on Windows, so you can instead run the below PowerShell command, which will install all other packages in the list:
-
-`gc .\requirements.txt | foreach {pip install $_}`
+`pip install -r requirements_base.txt`
 
 ## Create the database
 
@@ -39,4 +44,4 @@ You should see the following output on the command line::
     Quit the server with CONTROL-C.
 
 Now that the server's running, visit `http://127.0.0.1:8000/` with your Web
-browser. You should see a oTree login page. The username and password are defined in `_otree_experiments/settings.py`.
+browser.
