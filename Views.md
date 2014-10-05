@@ -15,7 +15,7 @@ Here is what the code of a page should define (along with what attribute/method 
 
 ## Page
 
-### `player, match, treatment, subsession`
+### `player, match, subsession`
 These attributes are provided automatically. For example, inside a method definition, you can access the current player with `self.player`, just as you can in `models.py` or `forms.py`.
 
 ### `template_name`
@@ -43,8 +43,8 @@ Get any variables that will be passed to the HTML template. Add them to the dict
 Example:
 
     def variables_for_template(self):
-        return {'max_amount_offered': currency(self.treatment.max_amount_offered),
-                'reject_payoff': currency(self.treatment.payoff_if_rejected)}
+        return {'max_amount_offered': currency(self.subsession.max_amount_offered),
+                'reject_payoff': currency(self.subsession.payoff_if_rejected)}
 
 Note that this method will be re-executed each time the player refreshes the page reloads the page (or submits an invalid form, which triggers a page reload). Make sure this doesn't cause undesired behavior. For example, if your code generates a payoff for the player based on a random number generator, the player could exploit this by refreshing the page until they get the payoff they want. To prevent issues like this, you can check if this variable has already been set, like this:
 
@@ -82,7 +82,7 @@ the `time_limit_was_exceeded` attribute will be set to `True`, which you can use
 
 ## Wait pages
 
-If you have a wait page in your sequence of pages, then oTree waits until all players have arrived at that point in the sequence, and then all players are allowed to proceed. `MatchWaitPage` waits for all players in the match group, whereas `SubsessionWaitPage` waits for all players in the subsession.
+If you have a wait page in your sequence of pages, then oTree waits until all players have arrived at that point in the sequence, and then all players are allowed to proceed. `Match WaitPage` waits for all players in the match group, whereas `Subsession WaitPage` waits for all players in the subsession.
 
 Wait pages can define the following methods:
 
