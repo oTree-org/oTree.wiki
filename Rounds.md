@@ -9,7 +9,7 @@ Subsession objects have attributes `round_number` and `number_of_rounds`. `round
 
 ### Matching and randomization
 
-For the first round, the players are randomly matched with one another, and treatments are randomly chosen. By default, the treatments and matches chosen are kept the same for subsequent round. If you would like to change this, you can define either of the following methods in `models.py` on the `Subsession` model:
+For the first round, the players are randomly matched with one another. By default, the matches chosen are kept the same for subsequent round. If you would like to change this, you can define either of the following methods in `models.py` on the `Subsession` model:
 
 #### `def pick_match_groups(self, previous_round_match_groups)`
 
@@ -35,10 +35,6 @@ If you want players to be reassigned to the same groups but to have roles random
         return match_groups
 
 [TODO: oTree should implement the most common matching algorithms like stranger, perfect stranger, etc.]
-
-#### `def pick_treatments(self, previous_round_treatments)`
-
-This method works in a similar way to pick_match_groups, except it has to do with randomizing matches to treatments. [TODO: finish this]
 
 ## Accessing data from previous rounds
 
