@@ -37,11 +37,10 @@ When the project opens, on the left-hand site you should see a directory tree th
         <your_app_name>
             static/
             templates/
-            utilities/
+            _builtin/
                 __init__.py
                 admin.py                
             __init__.py
-            forms.py
             models.py
             tests.py
             views.py
