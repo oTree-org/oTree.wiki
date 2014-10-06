@@ -7,7 +7,7 @@ At the bottom of your `views.py`, you must have a `pages()` function that specif
     def pages():
         return [Start, Offer, Accept, Results]
 
-This function should list all pages that anybody will see. You can filter individual pages from being seen by specific players by using the `show_skip_wait` method.
+This function should list all pages that anybody will see. You can filter individual pages from being seen.
 
 The player must submit a valid form before they get routed to the next page. If the form they submit is invalid (e.g. missing or incorrect values), it will be re-displayed to them along with the list of errors they need to correct.
 
