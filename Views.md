@@ -15,7 +15,7 @@ Here is what the code of a page should define (along with what attribute/method 
 
 ## Page
 
-### `player, match, subsession`
+### `player, group, subsession`
 These attributes are provided automatically. For example, inside a method definition, you can access the current player with `self.player`, just as you can in `models.py` or `forms.py`.
 
 ### `template_name`
@@ -30,7 +30,7 @@ Example:
     
 ### `form_models`
 
-* The model that this form modifies. It will most commonly be `models.Player` or `models.Match`.
+* The model that this form modifies. It will most commonly be `models.Player` or `models.Group`.
 
 ### `form_fields`
 
@@ -55,10 +55,10 @@ Note that this method will be re-executed each time the player refreshes the pag
 
 Should return True if the page should be shown, and False if the page should be skipped. Default behavior is to show the page.
 
-For example, if you only want a page to be shown to P2 in each match:
+For example, if you only want a page to be shown to P2 in each group:
 
     def participate_condition(self):
-        return self.player.index_among_players_in_match == 2
+        return self.player.id_in_group == 2
     
 ### `def after_valid_form_submission(self)`
 
@@ -82,7 +82,9 @@ the `time_limit_was_exceeded` attribute will be set to `True`, which you can use
 
 ## Wait pages
 
-If you have a wait page in your sequence of pages, then oTree waits until all players have arrived at that point in the sequence, and then all players are allowed to proceed. `Match WaitPage` waits for all players in the match group, whereas `Subsession WaitPage` waits for all players in the subsession.
+If you have a wait page in your sequence of pages, then oTree waits until all players have arrived at that point in the sequence, and then all players are allowed to proceed.
+
+`scope = models.Group` waits for all players in the group group, whereas `scope = models.Subsession` waits for all players in the subsession.
 
 Wait pages can define the following methods:
 

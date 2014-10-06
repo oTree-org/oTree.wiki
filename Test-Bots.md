@@ -35,9 +35,9 @@ Rather than programming many separate bots, you program one bot that can play an
         else:
             self.submit(views.Accept, {'offer_accepted': True})
 
-If player 1 in a match sees different pages from player 2, you can define separate methods `play_p1()` and `play_p2()` and branch like this:
+If player 1 in a group sees different pages from player 2, you can define separate methods `play_p1()` and `play_p2()` and branch like this:
 
-        if self.player.index_among_players_in_match == 0:
+        if self.player.id_in_group == 0:
             self.play_p1()
         else:
             self.play_p2()

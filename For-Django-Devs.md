@@ -12,7 +12,7 @@ oTree models are Django models. To be able to define a model, you need to read t
 
 ## oTree models reference
 
-In your ``models.py`` file, you will find pre-generated model classes (Player, Match, Treatment, and Subsession) that inherit from oTree's built-in models (BasePlayer, BaseMatch, BaseTreatment, and BaseSubsession).
+In your ``models.py`` file, you will find pre-generated model classes (Player, Group, Treatment, and Subsession) that inherit from oTree's built-in models (BasePlayer, BaseGroup, BaseTreatment, and BaseSubsession).
 
 The base models already define many fields and methods that will come in handy for you;
 they are documented below.
