@@ -11,7 +11,11 @@ Subsession objects have attributes `round_number` and `number_of_rounds`. `round
 
 For the first round, the players are randomly grouped with one another. By default, the groups chosen are kept the same for subsequent round. If you would like to change this, you can define either of the following methods in `models.py` on the `Subsession` model:
 
-#### `def next_group_groups(self, this_round_groups)`
+#### `def first_round_groups(self)`
+
+[todo]
+
+#### `def next_round_groups(self, this_round_groups)`
 
 This method defines how players should be grouped into groups with one another, e.g. partner grouping, stranger grouping, perfect stranger, etc.
 
