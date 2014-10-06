@@ -42,10 +42,9 @@ If you want players to be reassigned to the same groups but to have roles random
 
 ## Accessing data from previous rounds
 
-Player objects have a method `me_in_previous_rounds()` that returns a list of players representing the same participant in previous rounds of the same app. For example, if you wanted to calculate a participant's payoff for all previous rounds of a game, plus the current one:
+Player objects have methods `me_in_previous_rounds()` and `me_in_all_rounds()` that returns a list of players representing the same participant in previous rounds of the same app. The difference is that `me_in_all_rounds()` includes the current round's player. For example, if you wanted to calculate a participant's payoff for all previous rounds of a game, plus the current one:
 
-        me_in_previous_rounds = self.player.me_in_previous_rounds()
-        cumulative_payoff = sum(p.payoff for p in me_in_previous_rounds) + self.player.payoff
+        cumulative_payoff = sum([p.payoff for p in self.player.me_in_all_rounds()])
 
 Similarly, subsession objects have a method `previous_rounds` that works the same way.
 
