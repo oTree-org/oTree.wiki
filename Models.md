@@ -69,7 +69,7 @@ On your group model you can define fields to store the results of a particular g
 
 `players_per_group` should be set to the number of players in a group of this game type. For example, in a 2-player game like an ultimatum game or prisoner's dilemma, you would set this to 2. If your app does not involve interaction between players, e.g. it is a survey or questionnaire, just set it to 1.
 
-Groups have a method called `get_player_by_id()`. The argument to this method is an integer; this function retrieves the player in the group whose `id_in_group` is that integer. So to get player 1 in a group, you would do `p1 = self.group.get_player_by_index()`.
+Groups have a method called `get_player_by_id()`. The argument to this method is an integer; this function retrieves the player in the group whose `id_in_group` is that integer. So to get player 1 in a group, you would do `p1 = self.group.get_player_by_id()`.
 
 There is also a similar method `get_player_by_role()`. The argument to this method is a string that looks up the player by their role value. (If you use this method, you must define the `role` method on the player model, which should return a string that depends on `id_in_group`.)
 
