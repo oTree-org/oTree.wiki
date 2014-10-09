@@ -4,7 +4,7 @@ See the topics in the sidebar. Below is a summary of the steps in oTree developm
 
 ### Setup
 
-    git clone git@github.com:oTree-org/oTree.git
+    git clone https://github.com/oTree-org/oTree.git
     cd oTree
     pip install -r requirements_base.txt
     python recreate_environment.py
