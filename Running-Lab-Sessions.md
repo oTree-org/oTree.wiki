@@ -2,11 +2,12 @@
 
 To create a session, run the `create_sessions` command from your project's root directory. For example, if you are running a session called `"My_Session"` in `session.py`, and want to give it the label "Tuesday 3PM", run the following command:
 
-    python manage.py create_sessions My_Session --label "Tuesday 3PM"
+    python manage.py create_sessions "Ultimatum\ game" --label "Tuesday 3PM"
 
+(The backslash may be necessary if there is a space in the name of your session.)
 If you wanted to create 5 sessions at once, you could add a numeric argument:
 
-    python manage.py create_sessions My_Session 5 --label "Tuesday"
+    python manage.py create_sessions "Ultimatum\ game" 5 --label "Tuesday"
 
 ### Opening links
 
