@@ -62,7 +62,7 @@ Go to your home directory (which appears in the sidebar of Finder windows),
 and create a new file in TextEdit called '.bash_profile' (or open it if it already exists).
 Add the following line::
 
-    source /home/[path to your oTree directory]/venv/bin/activate
+    source /[path to your venv]/venv/bin/activate
 
 Then save and close the file. Open a new Terminal window.
 You should see ``(venv)`` at the beginning of your prompt.
