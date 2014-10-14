@@ -15,7 +15,7 @@ See "setup" page for more info.
 ### Developing an app
 
 #### Modify an existing app
-Modify one of the apps in the library by modifying its `models.py`, `forms.py`, `views.py`, and templates as necessary.
+Modify one of the apps in the library by modifying its `models.py`, `views.py`, and templates as necessary.
 
 #### Test your changes
 
