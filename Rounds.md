@@ -11,7 +11,11 @@ Subsession objects have attributes `round_number` and `number_of_rounds`. `round
 
 For the first round, the players are randomly grouped with one another. By default, the groups chosen are kept the same for subsequent round. If you would like to change this, you can define either of the following methods in `models.py` on the `Subsession` model:
 
-#### `def pick_group_groups(self, previous_round_group_groups)`
+#### `def first_round_groups(self)`
+
+[todo]
+
+#### `def next_round_groups(self, this_round_groups)`
 
 This method defines how players should be grouped into groups with one another, e.g. partner grouping, stranger grouping, perfect stranger, etc.
 
@@ -23,25 +27,24 @@ Looking at the first sub-list above, this means players 5 and 4 would play toget
 
 The way you should write this method is not to explicitly assign players by number, but rather to define an algorithm to modify the input argument `previous_round_group_groups`, which is the list containing the groupings from the previous round. For example, if you want players to be reassigned to the same groups, you should just return the input argument as is, i.e.:
 
-    def pick_group_groups(self, previous_round_group_groups):
-        return previous_round_group_groups
+    def next_round_groups(self, this_round_groups):
+        return this_round_groups
 
 If you want players to be reassigned to the same groups but to have roles randomly shuffled around within their groups (e.g. so player 1 will either become player 2 or remain player 1), you would do this:
 
-    def pick_group_groups(self, previous_round_group_groups):
-        group_groups = previous_round_group_groups
-        for group in group_groups:
+    def next_round_groups(self, this_round_groups):
+        groups = this_round_groups
+        for group in groups:
             random.shuffle(group)
-        return group_groups
+        return groups
 
 [TODO: oTree should implement the most common grouping algorithms like stranger, perfect stranger, etc.]
 
 ## Accessing data from previous rounds
 
-Player objects have a method `me_in_previous_rounds()` that returns a list of players representing the same participant in previous rounds of the same app. For example, if you wanted to calculate a participant's payoff for all previous rounds of a game, plus the current one:
+Player objects have methods `me_in_previous_rounds()` and `me_in_all_rounds()` that returns a list of players representing the same participant in previous rounds of the same app. The difference is that `me_in_all_rounds()` includes the current round's player. For example, if you wanted to calculate a participant's payoff for all previous rounds of a game, plus the current one:
 
-        me_in_previous_rounds = self.player.me_in_previous_rounds()
-        cumulative_payoff = sum(p.payoff for p in me_in_previous_rounds) + self.player.payoff
+        cumulative_payoff = sum([p.payoff for p in self.player.me_in_all_rounds()])
 
 Similarly, subsession objects have a method `previous_rounds` that works the same way.
 
