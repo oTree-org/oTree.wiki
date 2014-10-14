@@ -26,7 +26,7 @@ You just have to define 2 blocks:
     {% endblock %}
 
 You may want to define your own base template rather than using oTree's built-in base template.
-This is useful when you want to customize the appearance or functionality (e.g. by adding custom CSS or JavaScript), or customize the structure of HTML headings. This is easily done. Just edit the file `_otree_experiments/templates/global/Base.html`.
+This is useful when you want to customize the appearance or functionality (e.g. by adding custom CSS or JavaScript), or customize the structure of HTML headings. This is easily done. Just edit the file `templates/global/Base.html`.
 
 ### Static files
 

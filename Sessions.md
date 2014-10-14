@@ -17,7 +17,7 @@ Each subsession is created by an oTree app. The above session would require 3 di
 * Ultimatum game
 * Questionnaire
 
-You can define your session's properties in `_otree_experiments/session.py`. Here are the parameters for the above example:
+You can define your session's properties in `session.py`. Here are the parameters for the above example:
 
     SessionType(
         name='My_Session',
