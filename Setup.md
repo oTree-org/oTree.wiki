@@ -35,14 +35,14 @@ Run the following command (which creates the database):
 	
 ## Test that it worked
 
-Run the command `python manage.py runserver`.
+Run the command `./otree runserver`.
 You should see the following output on the command line::
 
     Validating models...
 
     0 errors found
     |today| - 15:50:53
-    Django version |version|, using settings None
+    Django version |version|, using settings 'settings'
     Starting development server at http://127.0.0.1:8000/
     Quit the server with CONTROL-C.
 

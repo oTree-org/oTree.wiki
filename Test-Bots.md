@@ -9,13 +9,13 @@ oTree tests entire sessions, rather that individual apps in isolation. This is t
 
 Let's say you want to test the session named "Ultimatum Game" in `session.py`. To test, run the following command from your project's root directory:
 
-    python manage.py test "Ultimatum game"
+    ./otree test "Ultimatum game"
 
 This command will test the session, with the number of participants specified in `session.py`. For example, `participants_per_session` is 30, then when you run the tests, 30 bots will be instantiated and will play concurrently.
 
 To run tests for all sessions in `session.py`, run:
 
-    python manage.py test_all
+    ./otree test_all
 
 ### Writing tests
 

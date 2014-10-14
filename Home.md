@@ -7,8 +7,8 @@ See the topics in the sidebar. Below is a summary of the steps in oTree developm
     git clone https://github.com/oTree-org/oTree.git
     cd oTree
     python -m pip install -r requirements_base.txt
-    python recreate_environment.py
-    python manage.py runserver
+    ./otree recreate
+    ./otree runserver
 
 ### Developing an app
 
@@ -17,8 +17,8 @@ Modify one of the apps in the library by modifying its `models.py`, `forms.py`, 
 
 #### Test your changes
 
-* `python recreate_environment.py`
-* `python manage.py runserver`
+* `./otree recreate`
+* `./otree runserver`
 * Launch your browser to `http://127.0.0.1:8000/` and click on your session.
 
 #### Create a new app
