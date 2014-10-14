@@ -4,11 +4,13 @@ See the topics in the sidebar. Below is a summary of the steps in oTree developm
 
 ### Setup
 
-    git clone https://github.com/oTree-org/oTree.git
-    cd oTree
+After forking & cloning the repo:
+
     python -m pip install -r requirements_base.txt
     ./otree recreate
     ./otree runserver
+
+See "setup" page for more info.
 
 ### Developing an app
 
