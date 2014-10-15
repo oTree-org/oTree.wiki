@@ -7,7 +7,7 @@ TODO: add content about:
 
 To add an existing remote:
 
-`heroku git:remote -a ancient-coast-2653 -r demo`
+`heroku git:remote -a ancient-coast-2653 -r ancient-coast-2653`
 
 To create new remote:
 ```
@@ -15,6 +15,5 @@ heroku login  # if not yet
 heroku create
 git push heroku master
 heroku config:set HEROKU=1
-heroku run ./syncdb
 ```
 
