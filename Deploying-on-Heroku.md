@@ -15,5 +15,6 @@ heroku login  # if not yet
 heroku create
 git push heroku master
 heroku config:set HEROKU=1
-heroku run ./otree syncdb
+heroku run ./syncdb
 ```
+
