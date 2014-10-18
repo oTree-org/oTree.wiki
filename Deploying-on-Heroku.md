@@ -1,8 +1,5 @@
-TODO: add content about:
+TODO: add content about
 
-* Procfile
-* requirements.txt
-* env vars (heroku config)
 * add-ons (Sentry, PG backups)
 
 To add an existing remote:
@@ -14,7 +11,6 @@ To create new remote:
 heroku login  # if not yet
 heroku create
 git push heroku master
-heroku config:set HEROKU=1
 ```
 
 ### Testing on Heroku
