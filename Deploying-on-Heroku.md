@@ -2,16 +2,16 @@ TODO: add content about
 
 * add-ons (Sentry, PG backups)
 
-To add an existing remote:
-
-`heroku git:remote -a ancient-coast-2653 -r ancient-coast-2653`
-
-To create new remote:
+### To create new remote:
 ```
 heroku login  # if not yet
 heroku create
 git push heroku master
 ```
+
+### To add an existing remote:
+
+`heroku git:remote -a ancient-coast-2653 -r ancient-coast-2653`
 
 ### Testing on Heroku
 
