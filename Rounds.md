@@ -46,7 +46,7 @@ Player objects have methods `me_in_previous_rounds()` and `me_in_all_rounds()` t
 
         cumulative_payoff = sum([p.payoff for p in self.player.me_in_all_rounds()])
 
-Similarly, subsession objects have a method `previous_rounds` that works the same way.
+Similarly, subsession objects have methods `previous_rounds()` and `all_rounds()` that work the same way.
 
 ## Accessing data from previous subsessions in different apps
 
