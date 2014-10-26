@@ -1,5 +1,5 @@
 ## Intro to oTree for Django developers
-[TODO: add content]
+* Don't remove standard imports, even if they are currently unused (someone might need them later)
 
 ## How to define a model
 
