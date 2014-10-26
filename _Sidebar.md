@@ -13,4 +13,3 @@
 * [[Running Lab Sessions]]
 * [[Deploying on Heroku]]
 * [[For Django Devs]]
-* [[Quizzes and Control Questions]]
