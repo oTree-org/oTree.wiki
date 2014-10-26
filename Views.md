@@ -90,7 +90,7 @@ Wait pages can define the following methods:
 
 ### `def after_all_players_arrive(self)`
 
-A wait page can also define an `after_all_players_arrive` method that contains code to be executed once all players have arrived at the wait page. For example, this method can determine the winner of an auction and set each player's payoff.
+This code will be executed once all players have arrived at the wait page. For example, this method can determine the winner of an auction and set each player's payoff.
 
 ### `def title_text(self)`
 
