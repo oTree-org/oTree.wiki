@@ -1,11 +1,6 @@
-To create a session with multiple rounds of the same game, just repeat the app's name in `session.py`. For example, to have 4 rounds of prisoner's dilemma, you would write this:
-
-    subsession_apps = ['lab_intro', 'prisoner', 'prisoner', 'prisoner', 'prisoner', 'lab_results']
-
 ### Round numbers
 
-Subsession objects have attributes `round_number` and `number_of_rounds`. `round_number` returns the current round number, starting from 1. In the example above, the `round_number` attributes of the prisoner subsessions would be 1, 2, 3, and 4, and `number_of_rounds` would be 4.
-
+Subsession objects have attributes `round_number`. `round_number` returns the current round number, starting from 1.
 
 ### Grouping and randomization
 
