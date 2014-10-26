@@ -60,11 +60,11 @@ For example, if you only want a page to be shown to P2 in each group:
     def participate_condition(self):
         return self.player.id_in_group == 2
     
-### `def after_valid_form_submission(self)`
+### `def after_next_button(self)`
 
-After the player submits the form, oTree makes sure that it has all the required values (and re-displays to the player with errors otherwise).
+After the player clicks the "Next" button, oTree makes sure that any form fields validate (and re-displays to the player with errors otherwise).
 
-Here you can put anything additional that should happen after the form validates. If you don't need anything to be done, it's OK to leave this method blank, or to leave it out entirely.
+Here you can put anything additional that should happen after form validation. If you don't need anything to be done, it's OK to leave this method blank, or to leave it out entirely.
 
 ## `def variables_for_all_templates(self)`
 
