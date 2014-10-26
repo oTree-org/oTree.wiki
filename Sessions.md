@@ -23,7 +23,7 @@ You can define your session's properties in `session.py`. Here are the parameter
         name='My_Session',
         base_pay=1000,
         participants_per_session=30,
-        subsession_apps=['trust', 'ultimatum', 'ultimatum', 'questionnaire'],
+        subsession_apps=['trust', 'ultimatum', 'questionnaire'],
     )        
 
 ## Players vs. participants
