@@ -20,7 +20,7 @@ It should return a list of lists, where each sub-list defines the players in a g
 
 Looking at the first sub-list above, this means players 5 and 4 would play together this round, and their `id_in_group` attributes would be 1 and 2, respectively. (So within the group, player 5 would be "player 1".)
 
-The way you should write this method is not to explicitly assign players by number, but rather to define an algorithm to modify the input argument `previous_round_group_groups`, which is the list containing the groupings from the previous round. For example, if you want players to be reassigned to the same groups, you should just return the input argument as is, i.e.:
+The way you should write this method is not to explicitly assign players by number, but rather to define an algorithm to modify the input argument `this_round_groups`, which is the list containing the groupings from the previous round. For example, if you want players to be reassigned to the same groups, you should just return the input argument as is, i.e.:
 
     def next_round_groups(self, this_round_groups):
         return this_round_groups
