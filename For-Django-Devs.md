@@ -1,5 +1,30 @@
+## Guidelines for developers contributing to oTree's library of games
+
+### Keep it simple
+The purpose of the oTree sample games library is to show examples so that new users can understand how to do things in oTree. They will then copy-paste these code snippets when they create their own apps. So, we want a consistent coding style in the oTree library, especially because many users will be novice Python programmers. In general we should avoid complex code and algorithms. We should also try to avoid code that relies on less commonly used Python/Django features or "tricks"/hacks. Even if it works nicely in a particular context, these risk causing confusion when someone copies them without really understanding.
+
+Try not to 
+
+Examples of code that could confuse a newcomer:
+* Using `a[::-1]` to reverse a list (not obvious what this is doing, and hard to Google
+* Decorators like `@property` or `@staticmethod`
+* Using class inheritance within your app (e.g. subclassing one view from another, other than subclassing oTree's built-in views)
+* 
+
+### Don't repeat yourself
+* You should obey to Django's "Don't repeat yourself" principle: "Every distinct concept and/or piece of data should live in one, and only one, place. Redundancy is bad."
+ * Numeric constants, even simple ones like 0.5 or 3, should go in the `Constants` class
+
+
+
+* Field labels should go in the template formrow, rather than the model field's `verbose_name`.
+* `null=True` is not necessary in your model field declarations; in oTree these are null by default.
+
+### Separate logic from presentation
+* User-facing strings should be defined in the template wherever possible. This is to keep a separation between logic and UI, which makes it easier for a non-programmer to modify a string, since they only have to look at the HTML. Also, in the template, strings are displayed in context, whereas if they are defined in Python code, they are usually out of context.
+
 ## Intro to oTree for Django developers
-* Don't remove standard imports, even if they are currently unused (someone might need them later)
+[todo]
 
 ## How to define a model
 
