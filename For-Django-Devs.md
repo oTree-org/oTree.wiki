@@ -9,7 +9,6 @@ Examples of code that could confuse a newcomer:
 * Using `a[::-1]` to reverse a list (not obvious what this is doing, and hard to Google
 * Decorators like `@property` or `@staticmethod`
 * Using class inheritance within your app (e.g. subclassing one view from another, other than subclassing oTree's built-in views)
-* 
 
 ### Don't repeat yourself
 * You should obey to Django's "Don't repeat yourself" principle: "Every distinct concept and/or piece of data should live in one, and only one, place. Redundancy is bad."
@@ -22,6 +21,7 @@ Examples of code that could confuse a newcomer:
 
 ### Separate logic from presentation
 * User-facing strings should be defined in the template wherever possible. This is to keep a separation between logic and UI, which makes it easier for a non-programmer to modify a string, since they only have to look at the HTML. Also, in the template, strings are displayed in context, whereas if they are defined in Python code, they are usually out of context.
+* Try not to put much logic in templates. It makes it hard for a non-programmer to understand and edit the template, and anyways logic in templates is often more verbose and harder to debug.
 
 ## Intro to oTree for Django developers
 [todo]
