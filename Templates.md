@@ -57,12 +57,12 @@ For example, the following HTML will create a "Success" alert:
 
 oTree comes pre-loaded with [HighCharts](http://www.highcharts.com/demo). You can find examples in the library of how to use it.
 
-To pass data like a list of values from Python to HighCharts, you can use the `otree.common.to_safe_json()` function. This converts to the correct JSON syntax and also uses "mark_safe" for the template.
+To pass data like a list of values from Python to HighCharts, you can use the `otree.common.safe_json()` function. This converts to the correct JSON syntax and also uses "mark_safe" for the template.
 
 Example:
 
     >>> a = [0, 1, 2, 3, 4, None]
-    >>> to_safe_json(a)
+    >>> safe_json(a)
     '[0, 1, 2, 3, 4, null]'
 
 
