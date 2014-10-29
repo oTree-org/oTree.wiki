@@ -3,12 +3,13 @@
 ### Keep it simple
 The purpose of the oTree sample games library is to show examples so that new users can understand how to do things in oTree. They will then copy-paste these code snippets when they create their own apps. So, we want a consistent coding style in the oTree library, especially because many users will be novice Python programmers. In general we should avoid complex code and algorithms. We should also try to avoid code that relies on less commonly used Python/Django features or "tricks"/hacks. Even if it works nicely in a particular context, these risk causing confusion when someone copies them without really understanding.
 
-Try not to 
-
 Examples of code that could confuse a newcomer:
 * Using `a[::-1]` to reverse a list (not obvious what this is doing, and hard to Google
 * Decorators like `@property` or `@staticmethod`
 * Using class inheritance within your app (e.g. subclassing one view from another, other than subclassing oTree's built-in views)
+
+### Consistency
+* Don't delete unused imports in the <standard imports> section; a user should always be able to rely on those being there.
 
 ### Don't repeat yourself
 * You should obey to Django's "Don't repeat yourself" principle: "Every distinct concept and/or piece of data should live in one, and only one, place. Redundancy is bad."
