@@ -70,8 +70,8 @@ For iOS and Android tablets, Kiosk mode will continue to function after normal r
 1. Create a new user with a desktop shortcut
 1. Right-click the shortcut and select “Properties”
 1. In the “Target” filed, add either line to the end
-    ```--kiosk "http://www.otree.org"
-    --chrome-frame  --kiosk "http://www.otree.org"```
+    ```--kiosk "http://www.your-otree-server.com"
+    --chrome-frame  --kiosk "http://www.your-otree-server.com"```
 1. Disable hotkeys (see [here](http://superuser.com/questions/727072/what-windows-shortcuts-should-be-blocked-on-a-kiosk-mode-pc))
 1. Open the shortcut to activate Kiosk mode
 
