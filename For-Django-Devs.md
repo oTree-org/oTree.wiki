@@ -7,6 +7,7 @@ Examples of code that could confuse a newcomer:
 * Using `a[::-1]` to reverse a list (not obvious what this is doing, and hard to Google
 * Decorators like `@property` or `@staticmethod`
 * Using class inheritance within your app (e.g. subclassing one view from another, other than subclassing oTree's built-in views)
+* Use lists instead of tuples, because when a tuple only has 1 element you have to remember the (comma,)
 
 ### Consistency
 * Don't delete unused imports in the <standard imports> section; a user should always be able to rely on those being there.
