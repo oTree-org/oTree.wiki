@@ -1,4 +1,4 @@
-To create a session with multiple rounds of the same game, just repeat the app's name in `session.py`. For example, to have 4 rounds of prisoner's dilemma, you would write this:
+To create a session with multiple rounds of the same game, just repeat the app's name in `sessions.py`. For example, to have 4 rounds of prisoner's dilemma, you would write this:
 
     subsession_apps = ['lab_intro', 'prisoner', 'prisoner', 'prisoner', 'prisoner', 'lab_results']
 

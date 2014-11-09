@@ -7,13 +7,13 @@ This automated test system saves the programmer the time and frustration of havi
 ### Launching tests
 oTree tests entire sessions, rather that individual apps in isolation. This is to make sure the entire session runs, just as participants will play it in the lab.
 
-Let's say you want to test the session named "Ultimatum Game" in `session.py`. To test, run the following command from your project's root directory:
+Let's say you want to test the session named "Ultimatum Game" in `sessions.py`. To test, run the following command from your project's root directory:
 
     ./otree test "Ultimatum game"
 
-This command will test the session, with the number of participants specified in `session.py`. For example, `participants_per_session` is 30, then when you run the tests, 30 bots will be instantiated and will play concurrently.
+This command will test the session, with the number of participants specified in `sessions.py`. For example, `participants_per_session` is 30, then when you run the tests, 30 bots will be instantiated and will play concurrently.
 
-To run tests for all sessions in `session.py`, run:
+To run tests for all sessions in `sessions.py`, run:
 
     ./otree test_all
 

@@ -45,4 +45,4 @@ Go to ``settings.py`` and append your app's name (as a string) to ``INSTALLED_OT
         'myappname',
     ]
 
-Then go to `session.py` and create an entry for your app that looks like the other entries (more on how to customize that later).
+Then go to `sessions.py` and create an entry for your app that looks like the other entries (more on how to customize that later).
