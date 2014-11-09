@@ -82,9 +82,11 @@ the `time_limit_was_exceeded` attribute will be set to `True`, which you can use
 
 ## Wait pages
 
-If you have a wait page in your sequence of pages, then oTree waits until all players have arrived at that point in the sequence, and then all players are allowed to proceed.
+Wait pages are created by subclassing from `WaitPage`.
 
-`scope = models.Group` waits for all players in the group group, whereas `scope = models.Subsession` waits for all players in the subsession.
+If you have a wait page in your sequence of pages, then oTree waits until all players in the group have arrived at that point in the sequence, and then all players are allowed to proceed.
+
+If your subsession has multiple groups playing simultaneously, and you would like a wait page that waits for all groups (i.e. all players in the subsession), you can set the attribute `wait_for_all_groups = True` on the wait page.
 
 Wait pages can define the following methods:
 
