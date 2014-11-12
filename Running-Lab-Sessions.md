@@ -48,9 +48,6 @@ Outside of oTree, you can create a script that adds a unique `participant_label`
 ### Monitor sessions
 While your session is ongoing, you can monitor the live progress in the admin interface. The admin tables update live, highlighting changes as they occur. The most useful table to monitor is "Session participants", which gives you a summary of all the participants' progress. You can also click the "participants" table of each app to see the details of all the data being entered in your subsessions.
 
-### Payments page
-At the end of your session, you can open and print a page that lists all the participants and how much they should be paid. This is in the Sessions table, in the "payments page" column.
-
 ### Export data
 You can download your raw data in text format (CSV) so that you can view and analyze it with a program like Excel, Stata, or R. Go to the "Export data" table and choose your app.
 
