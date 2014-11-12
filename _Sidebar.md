@@ -14,3 +14,4 @@
 * [[Deploying on Heroku]]
 * [[For Django Devs]]
 * [[Kiosk Mode]]
+* [[Payment PDF]]
