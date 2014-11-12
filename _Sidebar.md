@@ -13,4 +13,4 @@
 * [[Running Lab Sessions]]
 * [[Deploying on Heroku]]
 * [[For Django Devs]]
-* [[Kiosk Mode]]
+* [[KioskMode]]
