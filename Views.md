@@ -60,11 +60,11 @@ For example, if you only want a page to be shown to P2 in each group:
     def participate_condition(self):
         return self.player.id_in_group == 2
     
-### `def after_valid_form_submission(self)`
+### `def after_next_button(self)`
 
-After the player submits the form, oTree makes sure that it has all the required values (and re-displays to the player with errors otherwise).
+After the player clicks the "Next" button, oTree makes sure that any form fields validate (and re-displays to the player with errors otherwise).
 
-Here you can put anything additional that should happen after the form validates. If you don't need anything to be done, it's OK to leave this method blank, or to leave it out entirely.
+Here you can put anything additional that should happen after form validation. If you don't need anything to be done, it's OK to leave this method blank, or to leave it out entirely.
 
 ## `def variables_for_all_templates(self)`
 
@@ -82,15 +82,17 @@ the `time_limit_was_exceeded` attribute will be set to `True`, which you can use
 
 ## Wait pages
 
-If you have a wait page in your sequence of pages, then oTree waits until all players have arrived at that point in the sequence, and then all players are allowed to proceed.
+Wait pages are created by subclassing from `WaitPage`.
 
-`scope = models.Group` waits for all players in the group group, whereas `scope = models.Subsession` waits for all players in the subsession.
+If you have a wait page in your sequence of pages, then oTree waits until all players in the group have arrived at that point in the sequence, and then all players are allowed to proceed.
+
+If your subsession has multiple groups playing simultaneously, and you would like a wait page that waits for all groups (i.e. all players in the subsession), you can set the attribute `wait_for_all_groups = True` on the wait page.
 
 Wait pages can define the following methods:
 
 ### `def after_all_players_arrive(self)`
 
-A wait page can also define an `after_all_players_arrive` method that contains code to be executed once all players have arrived at the wait page. For example, this method can determine the winner of an auction and set each player's payoff.
+This code will be executed once all players have arrived at the wait page. For example, this method can determine the winner of an auction and set each player's payoff.
 
 ### `def title_text(self)`
 
@@ -101,4 +103,22 @@ The text in the title of the wait page.
 The text in the body of the wait page.
 
 ## Currency formatting
-You can use the `Money` function to convert integer amounts to formatted currency strings. For example, `Money(5.10)` returns `"$5.10"`. oTree defaults to USD, but you can set to any currency code by specifying `CURRENCY_CODE` in your project's `settings.py`. For example, you can set it to "EUR", "GBP", and so on.
+You can use the convert integer or float numbers to currency. For example, `c(5.10)` returns `"$5.10"`. oTree defaults to USD, but you can set to any currency code by specifying `PAYMENT_CURRENCY_CODE` in your project's `settings.py`. For example, you can set it to "EUR", "GBP", and so on.
+
+### Points
+If you set `USE_POINTS = True` in `settings.py`, then in-game currency amounts will be expressed in points rather than real money.
+For example, `c(10)` is displayed as `10 points`.
+You can specify the conversion rate to real money in `sessions.py` by providing a `money_per_point` argument to the `SessionType`.
+For example, if you pay the user 2 cents per point, you would set `money_per_point = 0.02`.
+
+You can convert a point amount to money using the `to_money()` method,
+which takes as an argument the current subsession
+(this is necessary because subsessions in different apps can have different conversion rates).
+
+Let's say `money_per_point = 0.02`
+
+```
+c(10) # evaluates to Currency(10 points)
+c(10).to_money(self.subsession) # evaluates to $0.20
+```
+

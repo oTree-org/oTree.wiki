@@ -1,19 +1,21 @@
-This wiki contains the information you need to create and run your own economics experiments with [oTree](http://www.otree.org/).
+This wiki contains the information you need to create and run your own games and experiments with [oTree](http://www.otree.org/).
 
 See the topics in the sidebar. Below is a summary of the steps in oTree development.
 
 ### Setup
 
-    git clone https://github.com/oTree-org/oTree.git
-    cd oTree
+After forking & cloning the repo:
+
     python -m pip install -r requirements_base.txt
     ./otree recreate
     ./otree runserver
 
+See "setup" page for more info.
+
 ### Developing an app
 
 #### Modify an existing app
-Modify one of the apps in the library by modifying its `models.py`, `forms.py`, `views.py`, and templates as necessary.
+Modify one of the apps in the library by modifying its `models.py`, `views.py`, and templates as necessary.
 
 #### Test your changes
 
@@ -23,8 +25,8 @@ Modify one of the apps in the library by modifying its `models.py`, `forms.py`, 
 
 #### Create a new app
 
-    otree startapp myappname
+    ./otree startapp myappname
     
 * In `settings.py`, add `myappname` to `INSTALLED_OTREE_APPS`.
-* Edit the app's `models.py`, `forms.py`, `views.py`, and templates. 
+* Edit the app's `models.py`, `views.py`, and templates. 
 * Add an entry to `sessions.py`

@@ -20,10 +20,9 @@ Each subsession is created by an oTree app. The above session would require 3 di
 You can define your session's properties in `sessions.py`. Here are the parameters for the above example:
 
     SessionType(
-        name='My_Session',
-        base_pay=1000,
-        participants_per_session=30,
-        subsession_apps=['trust', 'ultimatum', 'ultimatum', 'questionnaire'],
+        name='my_session',
+        fixed_pay=1000,
+        subsession_apps=['trust', 'ultimatum', 'questionnaire'],
     )        
 
 ## Players vs. participants

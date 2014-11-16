@@ -5,7 +5,11 @@ It can be anywhere, like a folder in "My Documents" or "Documents".
 
 ## Fork our repository
 
-Create a GitHub account if you don't have one and install the git command line application.
+Create a GitHub account if you don't have one.
+
+Install Git:
+* On Windows, install [msysgit](http://msysgit.github.io/) (during installation, select the option to add git to your path)
+* [TODO: Mac]
 
 Go to https://github.com/oTree-org/otree, and in the top-right corner of the page, click Fork.
 
