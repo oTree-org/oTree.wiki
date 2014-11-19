@@ -35,7 +35,7 @@ Change into the `oTree` directory (the one containing `requirements_base.txt`), 
 
 Run the following command (which creates the database):
 
-`python recreate_environment.py`
+`./otree recreate`
 	
 ## Test that it worked
 
