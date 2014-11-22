@@ -7,15 +7,15 @@ This automated test system saves the programmer the time and frustration of havi
 ### Launching tests
 oTree tests entire sessions, rather that individual apps in isolation. This is to make sure the entire session runs, just as participants will play it in the lab.
 
-Let's say you want to test the session named "Ultimatum Game" in `sessions.py`. To test, run the following command from your project's root directory:
+Let's say you want to test the session named `ultimatum_game` in `sessions.py`. To test, run the following command from your project's root directory:
 
-    ./otree test "Ultimatum game"
+    ./otree test ultimatum_game
 
-This command will test the session, with the number of participants specified in `sessions.py`. For example, `participants_per_session` is 30, then when you run the tests, 30 bots will be instantiated and will play concurrently.
+This command will test the session, with the number of participants specified in `sessions.py`. For example, `num_bots` is 30, then when you run the tests, 30 bots will be instantiated and will play concurrently.
 
 To run tests for all sessions in `sessions.py`, run:
 
-    ./otree test_all
+    ./otree test
 
 ### Writing tests
 
@@ -44,11 +44,11 @@ If player 1 in a group sees different pages from player 2, you can define separa
 
 To get the maximal benefit, your bot should thoroughly test all parts of your code. Here are some ways you can test your app:
 
-* Ensure that it correctly rejects invalid input. For example, if you ask the user to enter a number between 1 and 10, you can verify that entering 11 will be rejected by using the `submit_with_invalid_input` method as follows. This line of code will raise an error if the submission is _accepted_:
+* Ensure that it correctly rejects invalid input. For example, if you ask the user to enter a number that is a multiple of 3, you can verify that entering 4 will be rejected by using the `submit_with_invalid_input` method as follows. This line of code will raise an error if the submission is _accepted_:
 
-    `self.submit_with_invalid_input(views.EnterNumber, {'my_number': 11})`
+    `self.submit_with_invalid_input(views.EnterNumber, {'multiple_of_3': 4})`
 
-* You can put assert statements in your code to check that the correct values are being stored in the database. For example, if a player's bonus is defined to be 100 minus their offer, you can check your program is calculating it correctly as follows:
+* You can put assert statements in the bot's `validate_play()` method to check that the correct values are being stored in the database. For example, if a player's bonus is defined to be 100 minus their offer, you can check your program is calculating it correctly as follows:
 
     `self.submit(views.Offer, {'offer': 30})`
 
