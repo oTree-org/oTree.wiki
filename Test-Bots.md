@@ -30,7 +30,7 @@ Your test bot must simulate playing the game correctly. The bot in the above exa
 
 Rather than programming many separate bots, you program one bot that can play any variation of the game. For example, if you have different treatment groups that play different pages, you can branch by checking a variable on the treatment. For example, here is how you would play if one treatment group sees a "threshold" page but the other treatment group should see an "accept" page:
 
-        if self.treatment.threshold:
+        if self.group.threshold:
             self.submit(views.Threshold, {'offer_accept_threshold': 30})
         else:
             self.submit(views.Accept, {'offer_accepted': True})
