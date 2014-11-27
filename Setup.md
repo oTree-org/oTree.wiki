@@ -35,7 +35,7 @@ Change into the `oTree` directory (the one containing `requirements_base.txt`), 
 
 Run the following command (which creates the database):
 
-`./otree recreate`
+`./otree resetdb`
 	
 ## Test that it worked
 

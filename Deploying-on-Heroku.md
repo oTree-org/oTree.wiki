@@ -17,7 +17,10 @@ git push heroku master
 
 To recreate and push to Heroku, run this command:
 
-`./otree recreate myherokuapp`
+```
+git push myherokuapp master
+./otree-heroku resetdb myherokuapp
+```
 
 Where `myherokuapp` is the name of your Heroku app. Note: You should first set the name of your Heroku git remote so that it matches the name of the Heroku app, e.g.:
 

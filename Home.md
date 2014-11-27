@@ -7,7 +7,7 @@ See the topics in the sidebar. Below is a summary of the steps in oTree developm
 After forking & cloning the repo:
 
     python -m pip install -r requirements_base.txt
-    ./otree recreate
+    ./otree resetdb
     ./otree runserver
 
 See "setup" page for more info.
@@ -19,7 +19,7 @@ Modify one of the apps in the library by modifying its `models.py`, `views.py`, 
 
 #### Test your changes
 
-* `./otree recreate`
+* `./otree resetdb`
 * `./otree runserver`
 * Launch your browser to `http://127.0.0.1:8000/` and click on your session.
 
