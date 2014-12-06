@@ -30,11 +30,28 @@ Example:
     
 ### `form_models`
 
-* The model that this form modifies. It will most commonly be `models.Player` or `models.Group`.
+The model that this form modifies. It will most commonly be `models.Player` or `models.Group`.
 
 ### `form_fields`
 
-* A list of the field names from the model specified in `form_model` to include in the form.
+A list of the field names from the model specified in `form_model` to include in the form.
+
+### `timeout_seconds`
+
+Set to an integer that specifies how many seconds the user has to complete the page. After the time runs out, the page
+  auto-submits.
+
+Example: `timeout_seconds = 20`
+
+### `auto_submit_values`
+
+Lets you specify what values should be auto-submitted if `timeout_seconds` is exceeded, or if the experimenter
+moves the participant forward. If this is omitted, then oTree will default to `0` for numeric fields, `False` for boolean
+fields, and the empty string for text/character fields.
+
+This should be a dictionary where the keys are the elements of `form_fields`, and the values are the values that should
+be auto-submitted.
+
 
 ### `def variables_for_template(self)`
 
