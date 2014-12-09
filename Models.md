@@ -84,19 +84,6 @@ There is also a similar method `get_player_by_role()`. The argument to this meth
 
 Your subsession model can define any fields that are common to all players in the subsession.
 
-
-### `def {field_name}_choices(self)`
-
-If this method is defined, the default form widget will be a select box with these choices instead of the standard text field. This should return a list of values. If you would like a specially formatted value displayed to the user, you can return a list consisting itself of tuples of exactly two items (e.g. [(A, B), (A, B) ...]) to use as choices for this field. The first element in each tuple is the actual value to be set on the model, and the second element is the human-readable name. For example:
-
-    def year_in_school_choices(self):
-        return [
-            ('FR', 'Freshman'),
-            ('SO', 'Sophomore'),
-            ('JR', 'Junior'),
-            ('SR', 'Senior'),
-    ]
-
 ### Validation
 
 oTree automatically validates all input submitted by the user.
@@ -109,6 +96,18 @@ Additionally, you can define one of the below methods.
 
 If you want to constrain the allowable answers for a field to a numeric range, you can define this method,
 which should return a list with 2 elements, specifying the lower and upper bounds,  e.g. `return [24, 48]`
+
+#### `def {field_name}_choices(self)`
+
+If this method is defined, the default form widget will be a select box with these choices instead of the standard text field. This should return a list of values. If you would like a specially formatted value displayed to the user, you can return a list consisting itself of tuples of exactly two items (e.g. [(A, B), (A, B) ...]) to use as choices for this field. The first element in each tuple is the actual value to be set on the model, and the second element is the human-readable name. For example:
+
+    def year_in_school_choices(self):
+        return [
+            ('FR', 'Freshman'),
+            ('SO', 'Sophomore'),
+            ('JR', 'Junior'),
+            ('SR', 'Senior'),
+    ]
 
 
 #### `def {field_name}_error_message(self, value)`
