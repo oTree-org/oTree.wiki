@@ -60,8 +60,8 @@ Get any variables that will be passed to the HTML template. Add them to the dict
 Example:
 
     def variables_for_template(self):
-        return {'max_amount_offered': currency(self.subsession.max_amount_offered),
-                'reject_payoff': currency(self.subsession.payoff_if_rejected)}
+        return {'max_amount_offered': self.subsession.max_amount_offered,
+                'reject_payoff': Constants.payoff_if_rejected}
 
 Note that this method will be re-executed each time the player refreshes the page reloads the page (or submits an invalid form, which triggers a page reload). Make sure this doesn't cause undesired behavior. For example, if your code generates a payoff for the player based on a random number generator, the player could exploit this by refreshing the page until they get the payoff they want. To prevent issues like this, you can check if this variable has already been set, like this:
 
