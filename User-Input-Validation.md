@@ -4,4 +4,4 @@ _Example 1:_
 ![](http://i.imgur.com/Sz34h7d.png)
 
 _Example 2:_
-![](http://i.imgur.com/EpixFPx.png)
+![](http://i.imgur.com/BtG8ZHX.png)
