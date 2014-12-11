@@ -2,4 +2,4 @@ The progress monitor allows the researcher to monitor the progress of an experim
 
 Because the progress monitor is web-based, **multiple collaborators can simultaneously open it on several devices on premises or at remote locations**. The admin dashboard is automatically generated for each experiment. Columns included are: the participant ID (the computer number in a laboratory setting), the participant code (a short alphabetic code uniquely identifying the participant), and the current earnings of the participant. 
 
-<a href="http://imgur.com/0nYKnDp"><img src="http://i.imgur.com/0nYKnDp.png" title="source: imgur.com" /></a>
+![](http://i.imgur.com/0nYKnDp.png)
