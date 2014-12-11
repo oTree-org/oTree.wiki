@@ -19,3 +19,4 @@
 * [[AMT Integration]]
 * [[Debug Info]]
 * [[Progress Monitor]]
+* [[Session Interface]]
