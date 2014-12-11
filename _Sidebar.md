@@ -16,3 +16,4 @@
 * [[Kiosk Mode]]
 * [[Payment PDF]]
 * [[Export Data]]
+* [[AMT Integration]]
