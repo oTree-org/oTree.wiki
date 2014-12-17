@@ -52,3 +52,10 @@ The above method only works if the same app is repeated for multiple rounds. If 
 Then in a future subsession, you would retrieve this value like this:
 
 `self.player.participant.vars['first name']` # returns 'Chris'
+
+## Global variables
+
+For session-wide globals, you can use `session.vars`,
+either through `player.participant.session.vars` or `player.subsession.session.vars` (both are equivalent).
+
+This is a dictionary just like `participant.vars`.
