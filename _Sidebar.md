@@ -12,7 +12,7 @@
 * [[Test Bots]]
 * [[Admin]]
 * [[Running Lab Sessions]]
-* [[Deploying on Heroku]]
+* [[Heroku]]
 * [[For Django Devs]]
 * [[Kiosk Mode]]
 * [[Payment PDF]]
