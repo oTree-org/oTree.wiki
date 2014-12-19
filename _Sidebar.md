@@ -6,6 +6,7 @@
 * [[Models]]
 * [[Views]]
 * [[Templates]]
+* [[Groups]]
 * [[Rounds]]
 * [[Trying Your App]]
 * [[Test Bots]]
@@ -20,5 +21,4 @@
 * [[Debug Info]]
 * [[Progress Monitor]]
 * [[Session Interface]]
-* [[Groups]]
 * [[User Input Validation]]
