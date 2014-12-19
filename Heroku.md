@@ -11,7 +11,7 @@ git push heroku master
 
 ### To add an existing remote:
 
-`heroku git:remote -a ancient-coast-2653 -r ancient-coast-2653`
+`heroku git:remote -a ancient-coast-2653
 
 ### Testing on Heroku
 
@@ -22,10 +22,8 @@ git push myherokuapp master
 ./otree-heroku resetdb myherokuapp
 ```
 
-Where `myherokuapp` is the name of your Heroku app. Note: You should first set the name of your Heroku git remote so that it matches the name of the Heroku app, e.g.:
+Where `myherokuapp` is the name of your Heroku app `myherokuapp.herokuapp.com`
 
-e.g., "myherokuapp.herokuapp.com" and "git push myherokuapp master"
+If it's a production website, you should set the environment variable `OTREE_PRODUCTION`, with:
 
-If your git remote is currently named `heroku` and you want to change it to `myherokuapp`, you would do this:
-
-`git remote rename heroku myherokuapp`
+`heroku config:set OTREE_PRODUCTION=1 --app my-app-name`
