@@ -13,7 +13,7 @@ A group has a method `set_players` that takes as an argument a list of the playe
                 players.reverse()
                 group.set_players(players)
 
-The subsession has a method `set_groups` that takes as an argument a list of lists, with each sublist representing a group. For example, if you have a session with 7 participants and want to split into a group of 2 and another group of the remaining 7, you would do this:
+The subsession has a method `set_groups` that takes as an argument a list of lists, with each sublist representing a group. You can use this if your groups have uneven size. For example, if you have a session with 7 participants and want to split into a group of 2 and another group of the remaining 7, you could set `players_per_group = None` and instead do this:
 
     def initialize(self):
         if self.round_number == 1:
