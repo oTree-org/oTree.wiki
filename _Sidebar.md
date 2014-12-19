@@ -20,4 +20,5 @@
 * [[Debug Info]]
 * [[Progress Monitor]]
 * [[Session Interface]]
+* [[Groups]]
 * [[User Input Validation]]
