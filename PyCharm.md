@@ -11,5 +11,4 @@ or downgrade to the free Community Edition,
 or buy an Academic License for $29.
 
 _TODO:_
-* how to select virtualenv interpreter
 * runserver & debug
