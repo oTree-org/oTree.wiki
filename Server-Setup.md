@@ -1,6 +1,6 @@
 oTree can be deployed on your own server, or using a cloud service like Heroku. 
 
-If you are not experienced with web server administration, Heroku may be a much simpler option for you, because Heroku automatically handles much of the configuration. Instructions on how to deploy oTree to Heroku are [[Heroku|here]].
+If you are not experienced with web server administration, Heroku may be a much simpler option for you, because Heroku automatically handles much of the configuration. Instructions on how to deploy oTree to Heroku are [[here|Heroku]].
 
 Nevertheless, in various situations it will be preferable to run oTree on your own server. Reasons may include:
 
