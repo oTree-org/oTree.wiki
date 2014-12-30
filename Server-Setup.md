@@ -12,7 +12,7 @@ oTree runs on top of Django, so oTree setup is the same as Django setup. Django 
 
 The most typical setup will be a Linux server with Apache. The instructions for this setup are [here](https://docs.djangoproject.com/en/1.7/howto/deployment/wsgi/modwsgi/).
 
-If you have been developing your project on your local PC, you should push your oTree folder to your webserver, e.g. with Git. Then, you should make sure your webserver has Python installed (possibly in a `virtualenv`), and do `pip install -r requirements.txt` to install all the dependencies.
+If you have been developing your project on your local PC, you should push your oTree folder to your webserver, e.g. with Git. Then, you should make sure your webserver has Python installed (possibly in a `virtualenv`), and do `pip install -r requirements.txt` to install all the dependencies. When you are ready to launch the experiment, you should set `OTREE_PRODUCTION` to `1`, to turn off `DEBUG` mode.
 
 ## Database setup
 
