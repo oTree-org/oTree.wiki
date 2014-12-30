@@ -26,4 +26,4 @@ Where `myherokuapp` is the name of your Heroku app `myherokuapp.herokuapp.com`
 
 If it's a production website, you should set the environment variable `OTREE_PRODUCTION`, with:
 
-`heroku config:set OTREE_PRODUCTION=1 --app my-app-name`
+`heroku config:set OTREE_PRODUCTION=1 --app myherokuapp`
