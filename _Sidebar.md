@@ -7,6 +7,7 @@
 * [[Views]]
 * [[Templates]]
 * [[Groups]]
+* [[Treatments]]
 * [[Rounds]]
 * [[Trying Your App]]
 * [[Test Bots]]
