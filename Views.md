@@ -109,24 +109,3 @@ The text in the title of the wait page.
 ### `def body_text(self)`
 
 The text in the body of the wait page.
-
-## Currency formatting
-You can use the convert integer or float numbers to currency. For example, `c(5.10)` returns `"$5.10"`. oTree defaults to USD, but you can set to any currency code by specifying `PAYMENT_CURRENCY_CODE` in your project's `settings.py`. For example, you can set it to "EUR", "GBP", and so on.
-
-### Points
-If you set `USE_POINTS = True` in `settings.py`, then in-game currency amounts will be expressed in points rather than real money.
-For example, `c(10)` is displayed as `10 points`.
-You can specify the conversion rate to real money in `sessions.py` by providing a `money_per_point` argument to the `SessionType`.
-For example, if you pay the user 2 cents per point, you would set `money_per_point = 0.02`.
-
-You can convert a point amount to money using the `to_money()` method,
-which takes as an argument the current subsession
-(this is necessary because subsessions in different apps can have different conversion rates).
-
-Let's say `money_per_point = 0.02`
-
-```
-c(10) # evaluates to Currency(10 points)
-c(10).to_money(self.subsession) # evaluates to $0.20
-```
-
