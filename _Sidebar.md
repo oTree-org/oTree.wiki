@@ -11,6 +11,7 @@
 * [[Rounds]]
 * [[Trying Your App]]
 * [[Test Bots]]
+* [[Money and Points]]
 * [[Admin]]
 * [[Heroku]]
 * [[Server Setup]]
