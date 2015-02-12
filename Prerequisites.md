@@ -11,7 +11,7 @@ You will write your oTree apps in [Python](http://www.python.org/).
 
 #### Python interpreter
 
-Install [Python](http://www.python.org/) version 2.7 (not 3.X).
+Install [Python 2.7](https://www.python.org/download/releases/2.7.7/).
 
 On Windows, select the option to add Python to your PATH while installing.
 
